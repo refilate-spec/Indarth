@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — INDARTH CMS</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="admin-app-root"></div>
+  <script type="module">
+    import { initAdminPage } from '../assets/js/admin/admin.js';
+    import { getAdminSettings, updateAdminSettings } from '../assets/js/admin/settings-manager.js';
+
+    initAdminPage('settings', 'Marketplace Settings', 'Configure display preferences stored locally.', () => {
+      const s = getAdminSettings();
+      const host = document.getElementById('admin-page-content');
+      host.innerHTML = `
+        <form id="settings-form" class="stat-card" style="max-width:560px;">
+          <div class="form-group">
+            <label class="form-label" for="set-tagline">Tagline</label>
+            <input id="set-tagline" class="form-control" value="${(s.tagline || 'Discover More. Explore Better. Get More.').replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="form-group">
+            <label style="display:flex;gap:0.5rem;align-items:center;">
+              <input type="checkbox" id="set-comm" ${s.showCommissions !== false ? 'checked' : ''} />
+              Show partner commission labels on cards
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
+        </form>
+      `;
+
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateAdminSettings({
+          tagline: document.getElementById('set-tagline').value.trim(),
+          showCommissions: document.getElementById('set-comm').checked,
+        });
+      });
+    });
+  </script>
+</body>
+</html>
