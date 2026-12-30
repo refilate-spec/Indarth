@@ -1,0 +1,18 @@
+[
+  {
+    "question": "How does INDARTH work?",
+    "answer": "INDARTH is a discovery marketplace indexing digital products, financial services, and partner offers so you can compare key features, fees, and eligibility before visiting the official provider."
+  },
+  {
+    "question": "Does INDARTH guarantee loan, card, or account approval?",
+    "answer": "No. Final approval, credit limits, interest rates, fees, and payouts are determined solely by the respective financial institution or digital provider under their terms."
+  },
+  {
+    "question": "Are affiliate commissions or prices ever hidden?",
+    "answer": "Customer pricing and partner commission disclosures are shown clearly where configured. Some links may earn INDARTH a referral commission at no extra cost to you."
+  },
+  {
+    "question": "How is my wishlist, activity, and admin data stored?",
+    "answer": "Your preferences, saved items, activity history, and local admin overrides are saved locally in your browser via LocalStorage."
+  }
+]
