@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — INDARTH</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <a href="./explore.html" class="btn btn-ghost btn-sm" style="margin-bottom:1rem;">&larr; Back to Explore</a>
+        <div id="product-detail-root">
+          <div class="empty-state"><h3>Loading product details...</h3></div>
+        </div>
+        <div id="related-products-section" style="margin-top:3rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+
+  <script type="module">
+    import { bootstrapApp } from '../assets/js/app.js';
+    import { initThemeListener } from '../assets/js/theme.js';
+    import { renderHeader, renderFooter, renderMobileBottomNav, buildSectionHeader } from '../assets/js/components.js';
+    import { getProductById, formatCommission, renderBadges, renderProductGrid } from '../assets/js/products.js';
+    import { getCategoryName } from '../assets/js/categories.js';
+    import { getState, updateState } from '../assets/js/state.js';
+    import { storage } from '../assets/js/storage.js';
+    import { APP_CONFIG, STORAGE_KEYS } from '../assets/js/config.js';
+    import { copyToClipboard, escapeHTML, formatCurrency, formatDate, getQueryParam } from '../assets/js/utils.js';
+    import { showToast } from '../assets/js/notifications.js';
+    import '../assets/js/modal.js';
+
+    initThemeListener();
+    await bootstrapApp();
+
+    renderHeader(document.getElementById('site-header'), 'explore');
+    renderFooter(document.getElementById('site-footer'));
+    renderMobileBottomNav(document.getElementById('mobile-bottom-nav'), 'explore');
+
+    const root = document.getElementById('product-detail-root');
+    const productId = getQueryParam('id') || getQueryParam('slug');
+    const product = productId ? getProductById(productId) : null;
+
+    if (!product) {
+      root.innerHTML = `
+        <div class="empty-state">
+          <h3>Product not found</h3>
+          <p>The requested listing may have been removed or the link is invalid.</p>
+          <a href="./explore.html" class="btn btn-primary btn-sm" style="margin-top:1rem;">Browse Catalog</a>
+        </div>`;
+    } else {
+      document.title = `${product.title} — INDARTH`;
+
+      // Record Recent View
+      const views = storage.pushUnique(STORAGE_KEYS.recentViews, product.id, { maxItems: APP_CONFIG.maxRecentViews });
+      updateState({ recentViews: views }, 'recentViews:updated');
+
+      const state = getState();
+      const isWishlisted = (state.wishlist || []).includes(product.id);
+      const isLiked = (state.likes || []).includes(product.id);
+      const commissionLabel = formatCommission(product);
+      const listBlock = (title, items = []) =>
+        items.length
+          ? `<div class="stat-card">
+               <h3 style="font-size:1rem;margin-bottom:0.5rem;">${escapeHTML(title)}</h3>
+               <ul style="padding-left:1.2rem;font-size:0.875rem;color:var(--text-secondary);display:grid;gap:0.35rem;">
+                 ${items.map((i) => `<li>${escapeHTML(i)}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+      root.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;align-items:start;">
+          <div>
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.title)}" style="width:100%;border-radius:16px;border:1px solid var(--border-subtle);aspect-ratio:16/9;object-fit:cover;" />
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:1rem;">${renderBadges(product.badges)}</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="font-size:0.875rem;color:var(--text-muted);">
+              ${escapeHTML(getCategoryName(product.category))} &middot; ${escapeHTML(product.provider)}
+            </div>
+            <h1 style="font-size:clamp(1.6rem,3vw,2.25rem);">${escapeHTML(product.title)}</h1>
+            <p style="color:var(--text-secondary);">${escapeHTML(product.description)}</p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:1.5rem;padding:1rem;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-subtle);">
+              <div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Customer Price</div>
+                <div style="font-size:1.35rem;font-weight:800;">${escapeHTML(formatCurrency(product.price, product.currency))}</div>
+              </div>
+              ${
+                commissionLabel
+                  ? `<div>
+                       <div style="font-size:0.75rem;color:var(--text-muted);">Affiliate Commission</div>
+                       <div style="font-size:1.15rem;font-weight:700;color:var(--accent-emerald);">${escapeHTML(commissionLabel)}</div>
+                       <div style="font-size:0.7rem;color:var(--text-muted);">${escapeHTML(product.commissionType || '')}</div>
+                     </div>`
+                  : ''
+              }
+              <div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Availability</div>
+                <div style="font-weight:600;">${escapeHTML(product.availability || 'Available')}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              <a href="${escapeHTML(product.affiliateUrl || product.destinationUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                ${product.price === 0 ? 'Apply / Claim Now' : 'Get Offer'} &nearr;
+              </a>
+              <a href="${escapeHTML(product.destinationUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Official Website
+              </a>
+              <button type="button" id="pd-wishlist-btn" class="btn btn-secondary">${isWishlisted ? 'Saved' : 'Wishlist'}</button>
+              <button type="button" id="pd-like-btn" class="btn btn-secondary">${isLiked ? 'Liked' : 'Like'}</button>
+              <button type="button" id="pd-copy-btn" class="btn btn-ghost">Copy Link</button>
+            </div>
+
+            <p style="font-size:0.75rem;color:var(--text-muted);">
+              Last updated: ${escapeHTML(formatDate(product.updatedDate || product.createdDate))}.
+              Affiliate Disclosure: INDARTH may earn a commission at no extra cost to you. Approval and returns are never guaranteed.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem;">
+          ${listBlock('Key Features', product.features)}
+          ${listBlock('Benefits', product.benefits)}
+          ${listBlock('Eligibility', product.eligibility)}
+          ${listBlock('Documents Required', product.documents)}
+          ${listBlock('Pros', product.pros)}
+          ${listBlock('Cons', product.cons)}
+        </div>
+
+        <div class="stat-card" style="margin-top:1rem;">
+          <h3 style="font-size:1rem;margin-bottom:0.4rem;">Fees &amp; Important Terms</h3>
+          <p style="font-size:0.875rem;color:var(--text-secondary);"><strong>Fees:</strong> ${escapeHTML(product.fees || 'As per provider schedule.')}</p>
+          <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Terms:</strong> ${escapeHTML(product.terms || 'Subject to provider policies.')}</p>
+        </div>
+      `;
+
+      document.getElementById('pd-wishlist-btn').addEventListener('click', (e) => {
+        const { active, items } = storage.toggleId(STORAGE_KEYS.wishlist, product.id);
+        updateState({ wishlist: items }, 'wishlist:updated');
+        e.currentTarget.textContent = active ? 'Saved' : 'Wishlist';
+        showToast(active ? 'Saved to wishlist.' : 'Removed from wishlist.', 'success');
+      });
+
+      document.getElementById('pd-like-btn').addEventListener('click', (e) => {
+        const { active, items } = storage.toggleId(STORAGE_KEYS.likes, product.id);
+        updateState({ likes: items }, 'likes:updated');
+        e.currentTarget.textContent = active ? 'Liked' : 'Like';
+        showToast(active ? 'Product liked.' : 'Like removed.', 'info');
+      });
+
+      document.getElementById('pd-copy-btn').addEventListener('click', async () => {
+        try {
+          await copyToClipboard(window.location.href);
+          showToast('Product link copied!', 'success');
+        } catch {
+          showToast('Could not copy link.', 'error');
+        }
+      });
+
+      const related = (getState().products || [])
+        .filter((p) => p.id !== product.id && p.category === product.category)
+        .slice(0, 4);
+
+      if (related.length) {
+        const relHost = document.getElementById('related-products-section');
+        relHost.innerHTML = `${buildSectionHeader('Related Products', 'Similar listings in this category')}<div id="related-grid-slot"></div>`;
+        renderProductGrid(document.getElementById('related-grid-slot'), related);
+      }
+    }
+  </script>
+</body>
+</html>
