@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — INDARTH</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">All Categories</h1>
+            <p class="section-subtitle">Browse financial services, digital tools, SaaS platforms, and partner offers by category.</p>
+          </div>
+        </div>
+        <div id="categories-grid" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+
+  <script type="module">
+    import { bootstrapApp } from '../assets/js/app.js';
+    import { initThemeListener } from '../assets/js/theme.js';
+    import { renderHeader, renderFooter, renderMobileBottomNav } from '../assets/js/components.js';
+    import { getCategoryCounts } from '../assets/js/categories.js';
+    import { getState } from '../assets/js/state.js';
+    import { escapeHTML, resolvePath } from '../assets/js/utils.js';
+
+    initThemeListener();
+    await bootstrapApp();
+    const { categories = [], products = [] } = getState();
+    const counts = getCategoryCounts(products);
+
+    renderHeader(document.getElementById('site-header'), 'categories');
+    renderFooter(document.getElementById('site-footer'));
+    renderMobileBottomNav(document.getElementById('mobile-bottom-nav'), 'categories');
+
+    document.getElementById('categories-grid').innerHTML = categories
+      .map(
+        (cat) => `
+      <a href="${resolvePath(`pages/explore.html?category=${encodeURIComponent(cat.id)}`)}" class="product-card" style="padding:1.25rem;gap:0.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:1.5rem;">${cat.icon || '&#128230;'}</span>
+          <span class="badge badge-top">${counts[cat.id] || 0} listings</span>
+        </div>
+        <h3 class="card-title">${escapeHTML(cat.name)}</h3>
+        <p class="card-desc">${escapeHTML(cat.description || '')}</p>
+      </a>`
+      )
+      .join('');
+  </script>
+</body>
+</html>
