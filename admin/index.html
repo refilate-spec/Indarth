@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — INDARTH CMS</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="admin-app-root"></div>
+  <script type="module">
+    import { initAdminPage } from '../assets/js/admin/admin.js';
+    import { escapeHTML, resolvePath } from '../assets/js/utils.js';
+
+    initAdminPage(
+      'dashboard',
+      'CMS Dashboard',
+      'LocalStorage override status over static JSON datasets (client-side only; not a protected auth boundary).',
+      (state) => {
+        const products = state.products || [];
+        const categories = state.categories || [];
+        const offers = state.offers || [];
+        const featuredCount = products.filter((p) => p.featured).length;
+        const trendingCount = products.filter((p) => p.trending).length;
+
+        document.getElementById('admin-page-content').innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-value">${products.length}</div></div>
+            <div class="stat-card"><div class="stat-label">Categories</div><div class="stat-value">${categories.length}</div></div>
+            <div class="stat-card"><div class="stat-label">Active Offers</div><div class="stat-value">${offers.length}</div></div>
+            <div class="stat-card"><div class="stat-label">Featured / Trending</div><div class="stat-value">${featuredCount} / ${trendingCount}</div></div>
+          </div>
+
+          <div class="promo-banner">
+            <div>
+              <h3>Quick CMS Actions</h3>
+              <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.25rem;">
+                Manage catalog listings, categories, partner offers, and JSON backups. Export JSON when you want to commit permanent updates to <code>data/*.json</code>.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <a href="${resolvePath('admin/products.html')}" class="btn btn-primary btn-sm">Manage Products</a>
+              <a href="${resolvePath('admin/categories.html')}" class="btn btn-secondary btn-sm">Categories</a>
+              <a href="${resolvePath('admin/offers.html')}" class="btn btn-secondary btn-sm">Offers</a>
+              <a href="${resolvePath('admin/data-manager.html')}" class="btn btn-secondary btn-sm">JSON Import / Export</a>
+            </div>
+          </div>
+        `;
+      }
+    );
+  </script>
+</body>
+</html>
