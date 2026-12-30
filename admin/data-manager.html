@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Manager — INDARTH CMS</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="admin-app-root"></div>
+  <script type="module">
+    import { initAdminPage } from '../assets/js/admin/admin.js';
+    import {
+      importProductsJSON,
+      exportJSONFile,
+      createFullBackup,
+      resetAllToDefaults,
+      validateProductsArray,
+    } from '../assets/js/admin/data-manager.js';
+    import { getState } from '../assets/js/state.js';
+    import { escapeHTML } from '../assets/js/utils.js';
+
+    initAdminPage(
+      'data',
+      'JSON Import / Export & Backup',
+      'Edits live in LocalStorage; export JSON to update static data files on GitHub/Cloudflare Pages.',
+      (state) => {
+        const host = document.getElementById('admin-page-content');
+        host.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <button type="button" id="btn-export-products" class="btn btn-primary btn-sm">Export products.json</button>
+            <button type="button" id="btn-backup-all" class="btn btn-secondary btn-sm">Full Storage Backup</button>
+            <button type="button" id="btn-validate-current" class="btn btn-secondary btn-sm">Validate Current Catalog</button>
+            <button type="button" id="btn-reset-defaults" class="btn btn-ghost btn-sm" style="color:var(--status-warning);">Reset to Default JSON</button>
+          </div>
+
+          <div class="stat-card">
+            <h3 style="margin-bottom:0.5rem;">Import Products JSON</h3>
+            <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+              Paste a valid JSON array of product objects to validate and load into LocalStorage.
+            </p>
+            <textarea id="json-import-textarea" rows="10" class="form-control" style="font-family:var(--font-mono);font-size:0.8rem;" placeholder='[ { "id": "prod_custom", "title": "Example", "category": "digital-tools", "provider": "Provider" } ]'></textarea>
+            <div style="margin-top:0.75rem;">
+              <button type="button" id="btn-run-import" class="btn btn-primary btn-sm">Validate &amp; Import</button>
+            </div>
+            <div id="validation-report" style="margin-top:1rem;font-size:0.85rem;"></div>
+          </div>
+        `;
+
+        const showReport = (res) => {
+          const rep = document.getElementById('validation-report');
+          if (res.valid) {
+            rep.innerHTML = `<span style="color:var(--accent-emerald);">Valid JSON (${res.count} items). No missing required fields detected.</span>`;
+          } else {
+            rep.innerHTML = `<ul style="color:var(--status-error);padding-left:1.25rem;">${res.issues.map((i) => `<li>${escapeHTML(i)}</li>`).join('')}</ul>`;
+          }
+        };
+
+        document.getElementById('btn-export-products').addEventListener('click', () => {
+          exportJSONFile('products.json', getState().products || []);
+        });
+
+        document.getElementById('btn-backup-all').addEventListener('click', createFullBackup);
+
+        document.getElementById('btn-validate-current').addEventListener('click', () => {
+          showReport(validateProductsArray(getState().products || []));
+        });
+
+        document.getElementById('btn-run-import').addEventListener('click', () => {
+          const raw = document.getElementById('json-import-textarea').value;
+          showReport(importProductsJSON(raw));
+        });
+
+        document.getElementById('btn-reset-defaults').addEventListener('click', async () => {
+          await resetAllToDefaults();
+          document.getElementById('validation-report').innerHTML = '';
+        });
+      }
+    );
+  </script>
+</body>
+</html>
