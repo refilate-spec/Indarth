@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist — INDARTH</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Saved Wishlist</h1>
+            <p class="section-subtitle" id="wishlist-subtitle">Your saved digital products and financial offers.</p>
+          </div>
+          <button type="button" id="clear-wishlist-btn" class="btn btn-secondary btn-sm">Clear Wishlist</button>
+        </div>
+        <div id="wishlist-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+
+  <script type="module">
+    import { bootstrapApp } from '../assets/js/app.js';
+    import { initThemeListener } from '../assets/js/theme.js';
+    import { renderHeader, renderFooter, renderMobileBottomNav } from '../assets/js/components.js';
+    import { renderProductGrid } from '../assets/js/products.js';
+    import { getWishlistProducts, clearWishlist } from '../assets/js/wishlist.js';
+    import { subscribe } from '../assets/js/state.js';
+    import '../assets/js/modal.js';
+
+    initThemeListener();
+    await bootstrapApp();
+    renderHeader(document.getElementById('site-header'), 'wishlist');
+    renderFooter(document.getElementById('site-footer'));
+    renderMobileBottomNav(document.getElementById('mobile-bottom-nav'), 'wishlist');
+
+    function renderWishlist() {
+      const items = getWishlistProducts();
+      document.getElementById('wishlist-subtitle').textContent = `${items.length} saved item${items.length === 1 ? '' : 's'}.`;
+      renderProductGrid(document.getElementById('wishlist-grid'), items, {
+        emptyMessage: 'Your wishlist is empty. Explore the marketplace to save offers you like.',
+      });
+    }
+
+    document.getElementById('clear-wishlist-btn').addEventListener('click', () => {
+      clearWishlist();
+      renderWishlist();
+    });
+
+    subscribe('wishlist:updated', renderWishlist);
+    renderWishlist();
+  </script>
+</body>
+</html>
