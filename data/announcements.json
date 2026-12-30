@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ann_01",
+    "text": "Discover More. Explore Better. Get More. — Curated digital tools & financial offers updated regularly.",
+    "link": "pages/explore.html",
+    "active": true
+  },
+  {
+    "id": "ann_02",
+    "text": "Zero-balance savings accounts, lifetime-free cards & SaaS deals — transparent terms, no approval guarantees.",
+    "link": "pages/offers.html",
+    "active": true
+  }
+]
