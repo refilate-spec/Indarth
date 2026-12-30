@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trending — INDARTH</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main class="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Trending Listings</h1>
+            <p class="section-subtitle">Most explored financial services and digital products across INDARTH.</p>
+          </div>
+          <a href="./explore.html" class="btn btn-secondary btn-sm">Explore All &rarr;</a>
+        </div>
+        <div id="trending-page-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+
+  <script type="module">
+    import { bootstrapApp } from '../assets/js/app.js';
+    import { initThemeListener } from '../assets/js/theme.js';
+    import { renderHeader, renderFooter, renderMobileBottomNav } from '../assets/js/components.js';
+    import { renderProductGrid } from '../assets/js/products.js';
+    import { sortProducts } from '../assets/js/sorting.js';
+    import { getState } from '../assets/js/state.js';
+
+    initThemeListener();
+    await bootstrapApp();
+    renderHeader(document.getElementById('site-header'), 'trending');
+    renderFooter(document.getElementById('site-footer'));
+    renderMobileBottomNav(document.getElementById('mobile-bottom-nav'), 'trending');
+
+    const trending = sortProducts(
+      (getState().products || []).filter((p) => p.trending),
+      'popular'
+    );
+    renderProductGrid(document.getElementById('trending-page-grid'), trending);
+  </script>
+</body>
+</html>
