@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="INDARTH — Discover More. Explore Better. Get More. Advanced digital products, financial services, affiliate offers, and online store discovery." />
+  <title>INDARTH — Discover More. Explore Better. Get More.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/main.css" />
+</head>
+<body>
+  <!-- 1. Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar" role="region" aria-label="Announcements"></div>
+
+  <!-- 2. Premium Header -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="main-content">
+    <!-- 3. Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <h1 id="hero-heading" class="hero-title">
+          Discover More. <span class="text-accent">Explore Better.</span> Get More.
+        </h1>
+        <p class="hero-subtitle">
+          Curated digital tools, financial services, and partner offers engineered for clarity, speed, and smart discovery.
+        </p>
+
+        <!-- 4. Smart Search -->
+        <div id="smart-search-slot" class="search-box">
+          <div class="search-input-wrap">
+            <span aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="home-search-input"
+              class="search-input"
+              placeholder="Search cards, savings accounts, SaaS tools, or intents..."
+              aria-label="Search products and financial services"
+              autocomplete="off"
+            />
+            <button type="button" id="home-search-clear" class="btn btn-ghost btn-sm" hidden>Clear</button>
+            <a href="./pages/explore.html" class="btn btn-primary btn-sm">Explore</a>
+          </div>
+          <div id="home-search-dropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Smart Discovery Assistant -->
+    <section id="discovery-assistant-section" class="section section-compact" aria-label="Smart Discovery Assistant">
+      <div class="container">
+        <div class="promo-banner" id="discovery-assistant-box">
+          <div>
+            <span class="badge badge-top">Smart Intent Assistant</span>
+            <h2 class="section-title" style="margin-top:0.5rem;">Tell us what you are looking for</h2>
+            <p class="section-subtitle">Instant local keyword &amp; intent matching across digital products and financial listings.</p>
+          </div>
+          <div id="intent-pills-container" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+          <div id="assistant-results-slot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Featured Categories -->
+    <section id="featured-categories-section" class="section section-compact" aria-label="Featured Categories">
+      <div class="container" id="featured-categories-container"></div>
+    </section>
+
+    <!-- 7. Trending Products -->
+    <section id="trending-section" class="section">
+      <div class="container" id="trending-container"></div>
+    </section>
+
+    <!-- 8. Featured Offers -->
+    <section id="featured-offers-section" class="section">
+      <div class="container" id="featured-offers-container"></div>
+    </section>
+
+    <!-- 9. Top Commission Opportunities -->
+    <section id="top-commission-section" class="section">
+      <div class="container" id="top-commission-container"></div>
+    </section>
+
+    <!-- 10. New Arrivals -->
+    <section id="new-arrivals-section" class="section">
+      <div class="container" id="new-arrivals-container"></div>
+    </section>
+
+    <!-- 11. Popular Financial Services -->
+    <section id="financial-services-section" class="section">
+      <div class="container" id="financial-services-container"></div>
+    </section>
+
+    <!-- 12. Recommended For You -->
+    <section id="recommended-section" class="section">
+      <div class="container" id="recommended-container"></div>
+    </section>
+
+    <!-- 13. Free Digital Products -->
+    <section id="free-products-section" class="section">
+      <div class="container" id="free-products-container"></div>
+    </section>
+
+    <!-- 14. Exclusive Offers -->
+    <section id="exclusive-offers-section" class="section">
+      <div class="container" id="exclusive-offers-container"></div>
+    </section>
+
+    <!-- 15. Recently Added Products -->
+    <section id="recently-added-section" class="section">
+      <div class="container" id="recently-added-container"></div>
+    </section>
+
+    <!-- 16. Popular Products -->
+    <section id="popular-products-section" class="section">
+      <div class="container" id="popular-products-container"></div>
+    </section>
+
+    <!-- 17. Promotional Banners -->
+    <section id="promo-banners-section" class="section">
+      <div class="container" id="promo-banners-container"></div>
+    </section>
+
+    <!-- 18. FAQ -->
+    <section id="faq-section" class="section">
+      <div class="container" id="faq-container"></div>
+    </section>
+  </main>
+
+  <!-- 19. Premium Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Sticky Mobile Navigation -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation"></nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module">
+    import { bootstrapApp } from './assets/js/app.js';
+    import { initThemeListener } from './assets/js/theme.js';
+    import {
+      renderAnnouncementBar,
+      renderHeader,
+      renderMobileBottomNav,
+      renderFooter,
+      renderFAQSection,
+      buildSectionHeader,
+    } from './assets/js/components.js';
+    import { getState, subscribe } from './assets/js/state.js';
+    import { escapeHTML, resolvePath } from './assets/js/utils.js';
+
+    function renderPromotionalBanners(targetEl, banners = []) {
+      if (!targetEl) return;
+      targetEl.innerHTML = `
+        ${buildSectionHeader('Promotional Highlights', 'Curated partner campaigns & spotlight tracks', 'pages/offers.html')}
+        <div class="banner-grid">
+          ${banners
+            .map(
+              (b) => `
+            <article class="promo-banner">
+              <div>
+                ${b.badge ? `<span class="badge badge-featured">${escapeHTML(b.badge)}</span>` : ''}
+                <h3 style="margin-top:0.5rem;font-size:1.25rem;">${escapeHTML(b.title)}</h3>
+                <p style="color:var(--text-secondary);font-size:0.875rem;margin-top:0.35rem;">${escapeHTML(b.subtitle)}</p>
+              </div>
+              <div>
+                <a href="${escapeHTML(resolvePath(b.ctaLink || 'pages/explore.html'))}" class="btn btn-primary btn-sm">
+                  ${escapeHTML(b.ctaLabel || 'Explore')} &rarr;
+                </a>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function hydrateShellAndStaticSections() {
+      const state = getState();
+      renderAnnouncementBar(document.getElementById('announcement-bar'), state.announcements);
+      renderHeader(document.getElementById('site-header'), 'home');
+      renderMobileBottomNav(document.getElementById('mobile-bottom-nav'), 'home');
+      renderFooter(document.getElementById('site-footer'));
+      renderPromotionalBanners(document.getElementById('promo-banners-container'), state.banners);
+
+      const faqHost = document.getElementById('faq-container');
+      if (faqHost) {
+        faqHost.innerHTML = `${buildSectionHeader('Frequently Asked Questions', 'Clear answers on how INDARTH works, disclosures, and terms')}<div id="faq-accordion-slot"></div>`;
+        renderFAQSection(document.getElementById('faq-accordion-slot'), state.faq);
+      }
+    }
+
+    initThemeListener();
+    hydrateShellAndStaticSections();
+    subscribe('app:ready', hydrateShellAndStaticSections);
+    await bootstrapApp();
+  </script>
+</body>
+</html>
