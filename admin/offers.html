@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Offers — INDARTH CMS</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div id="admin-app-root"></div>
+  <script type="module">
+    import { initAdminPage } from '../assets/js/admin/admin.js';
+    import { getAdminOffers, addOffer, deleteOffer } from '../assets/js/admin/offer-manager.js';
+    import { escapeHTML } from '../assets/js/utils.js';
+
+    initAdminPage('offers', 'Offer Manager', 'Create and manage promotional & affiliate offers.', () => {
+      const host = document.getElementById('admin-page-content');
+      host.innerHTML = `
+        <form id="add-offer-form" class="stat-card" style="margin-bottom:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-title">Offer Title *</label>
+            <input id="o-title" class="form-control" required placeholder="Offer headline" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-provider">Provider *</label>
+            <input id="o-provider" class="form-control" required placeholder="Provider" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-highlight">Highlight</label>
+            <input id="o-highlight" class="form-control" placeholder="e.g. ₹0 Annual Fee" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-commission">Commission Disclosure</label>
+            <input id="o-commission" class="form-control" placeholder="e.g. ₹500 per referral" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-expiry">Expiry Date</label>
+            <input id="o-expiry" type="date" class="form-control" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="o-url">Offer URL</label>
+            <input id="o-url" type="url" class="form-control" placeholder="https://example.com" />
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+            <label><input type="checkbox" id="o-featured" /> Featured</label>
+            <label><input type="checkbox" id="o-exclusive" /> Exclusive</label>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-left:auto;">+ Add Offer</button>
+          </div>
+        </form>
+        <div id="admin-offers-list"></div>
+      `;
+
+      const renderOffers = () => {
+        const offers = getAdminOffers();
+        document.getElementById('admin-offers-list').innerHTML = `
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Title</th><th>Provider</th><th>Highlight</th><th>Expiry</th><th>Action</th></tr></thead>
+              <tbody>
+                ${offers
+                  .map(
+                    (o) => `
+                  <tr data-id="${escapeHTML(o.id)}">
+                    <td><strong>${escapeHTML(o.title)}</strong></td>
+                    <td>${escapeHTML(o.provider)}</td>
+                    <td>${escapeHTML(o.highlight || '—')}</td>
+                    <td>${escapeHTML(o.expiryDate || 'No expiry')}</td>
+                    <td><button type="button" class="btn btn-ghost btn-sm" data-del style="color:var(--status-error);">Delete</button></td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      document.getElementById('add-offer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        addOffer({
+          title: document.getElementById('o-title').value,
+          provider: document.getElementById('o-provider').value,
+          highlight: document.getElementById('o-highlight').value,
+          commissionInfo: document.getElementById('o-commission').value,
+          expiryDate: document.getElementById('o-expiry').value || null,
+          url: document.getElementById('o-url').value || 'https://example.com',
+          featured: document.getElementById('o-featured').checked,
+          exclusive: document.getElementById('o-exclusive').checked,
+        });
+        e.target.reset();
+        renderOffers();
+      });
+
+      host.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-del]')) return;
+        const row = e.target.closest('tr[data-id]');
+        if (row) {
+          deleteOffer(row.dataset.id);
+          renderOffers();
+        }
+      });
+
+      renderOffers();
+    });
+  </script>
+</body>
+</html>
