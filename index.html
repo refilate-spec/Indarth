@@ -1,0 +1,225 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDARTH — Discover More. Explore Better. Get More.</title>
+  <meta name="description" content="A Smarter Way to Discover Digital & Financial Opportunities. Static JSON-driven marketplace for financial products, SaaS tools, software, and digital offers.">
+  <link rel="canonical" href="./index.html">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("indarth_theme") || "system";
+        var theme = saved === "system"
+          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : saved;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/typography.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/forms.css">
+  <link rel="stylesheet" href="./css/cards.css">
+  <link rel="stylesheet" href="./css/modals.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/ads.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/utilities.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      JavaScript is required for interactive discovery, filtering, and browser-local features on INDARTH.
+    </div>
+  </noscript>
+
+  <header class="site-header" data-site-header>
+    <div class="container flex items-center justify-between gap-3">
+      <a class="brand-link" href="./index.html">INDARTH</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./pages/financial.html">Financial</a>
+        <a href="./pages/digital.html">Digital</a>
+        <a href="./pages/categories.html">Categories</a>
+        <a href="./pages/providers.html">Providers</a>
+        <a href="./pages/collections.html">Collections</a>
+        <a href="./pages/offers.html">Offers</a>
+        <a href="./pages/search.html">Search</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <button type="button" class="btn btn-secondary btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobile-nav-drawer" class="mobile-drawer" data-nav-drawer aria-label="Mobile navigation" hidden>
+    <nav class="flex flex-col gap-2 p-4">
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./pages/financial.html">Financial</a>
+      <a href="./pages/digital.html">Digital</a>
+      <a href="./pages/categories.html">Categories</a>
+      <a href="./pages/providers.html">Providers</a>
+      <a href="./pages/collections.html">Collections</a>
+      <a href="./pages/offers.html">Offers</a>
+      <a href="./pages/wishlist.html">Wishlist</a>
+      <a href="./pages/recently-viewed.html">Recently Viewed</a>
+      <a href="./pages/search.html">Search</a>
+      <a href="./pages/about.html">About</a>
+      <a href="./pages/contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <section class="hero-section">
+      <span class="eyebrow">INDARTH Marketplace</span>
+      <h1 class="page-title">Discover More. Explore Better. Get More.</h1>
+      <p class="page-subtitle">
+        A Smarter Way to Discover Digital &amp; Financial Opportunities. Browse cards, loans, savings accounts, demat accounts, insurance, SaaS tools, software, and digital offers.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="./pages/financial.html">Explore Financial</a>
+        <a class="btn btn-secondary btn-lg" href="./pages/digital.html">Explore Digital &amp; SaaS</a>
+        <a class="btn btn-ghost btn-lg" href="./pages/search.html">Search Directory</a>
+      </div>
+      <div class="disclosure-bar" role="note">
+        <span class="badge badge-emerald">Rule-Based</span>
+        <span>Rule-based Discovery Assistant — Not an LLM or live AI service.</span>
+        <span class="badge badge-amber">Disclosure</span>
+        <span>INDARTH is a discovery and promotional platform, not a bank, lender, insurer, or financial adviser.</span>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="in-content-1" data-empty="true" aria-label="Sponsored placement"></div>
+
+    <section class="section-block" aria-label="Featured collections">
+      <div class="section-head">
+        <h2 class="section-title">Featured Collections</h2>
+        <a class="btn btn-ghost btn-sm" href="./pages/collections.html">View All</a>
+      </div>
+      <div class="grid-auto-fit" data-featured-collections>
+        <div class="state-box state-box--loading" role="status" aria-busy="true">
+          <h3 class="state-title">Loading collections</h3>
+          <p>Fetching data/collections.json...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Popular categories">
+      <div class="section-head">
+        <h2 class="section-title">Browse Categories</h2>
+        <a class="btn btn-ghost btn-sm" href="./pages/categories.html">All Categories</a>
+      </div>
+      <div class="grid-auto-fit" data-featured-categories>
+        <div class="state-box state-box--loading" role="status" aria-busy="true">
+          <h3 class="state-title">Loading categories</h3>
+          <p>Fetching data/categories.json...</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrapper" data-ad-slot="in-content-2" data-empty="true" aria-label="Sponsored placement"></div>
+  </main>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="container flex flex-wrap items-center justify-between gap-4 py-4">
+      <p class="text-xs text-muted mb-0">INDARTH — Discover More. Explore Better. Get More.</p>
+      <nav class="flex flex-wrap gap-3 text-xs" aria-label="Footer navigation">
+        <a href="./pages/about.html">About</a>
+        <a href="./pages/faq.html">FAQ</a>
+        <a href="./pages/affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="./pages/financial-disclaimer.html">Financial Disclaimer</a>
+        <a href="./pages/privacy.html">Privacy</a>
+        <a href="./pages/terms.html">Terms</a>
+        <a href="./pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+
+  <script type="module">
+    import { resolveActiveNavigation } from "./js/router.js";
+    import { loadCategories, renderCategoryCards } from "./js/categories.js";
+    import { loadCollections, renderCollectionCards } from "./js/collections.js";
+    import {
+      applySeoMetadata,
+      buildOrganizationJsonLd,
+      buildWebSiteJsonLd,
+      resolveCanonicalUrl
+    } from "./js/seo.js";
+    import { trackPageView } from "./js/analytics.js";
+
+    resolveActiveNavigation(document);
+
+    const homeUrl = resolveCanonicalUrl("index.html");
+    const searchTemplate = `${resolveCanonicalUrl("pages/search.html")}?q={search_term_string}`;
+
+    applySeoMetadata({
+      title: "INDARTH — Discover More. Explore Better. Get More.",
+      description: "A Smarter Way to Discover Digital & Financial Opportunities. Static JSON-driven marketplace for financial products, SaaS tools, software, and digital offers.",
+      canonicalPath: "index.html",
+      schemas: [
+        buildOrganizationJsonLd(homeUrl),
+        buildWebSiteJsonLd(homeUrl, searchTemplate)
+      ]
+    });
+
+    trackPageView("home");
+
+    const collectionsGrid = document.querySelector("[data-featured-collections]");
+    const categoriesGrid = document.querySelector("[data-featured-categories]");
+
+    loadCollections()
+      .then((collections) => {
+        renderCollectionCards(collectionsGrid, collections, { featuredOnly: true });
+      })
+      .catch(() => {
+        if (collectionsGrid) {
+          collectionsGrid.replaceChildren();
+          const box = document.createElement("div");
+          box.className = "state-box state-box--error";
+          box.setAttribute("role", "alert");
+          const h = document.createElement("h3");
+          h.className = "state-title";
+          h.textContent = "Collections unavailable";
+          const p = document.createElement("p");
+          p.textContent = "Run over an HTTP server so data/collections.json can load.";
+          box.append(h, p);
+          collectionsGrid.appendChild(box);
+        }
+      });
+
+    loadCategories()
+      .then((categories) => {
+        renderCategoryCards(categoriesGrid, categories.slice(0, 6));
+      })
+      .catch(() => {
+        if (categoriesGrid) {
+          categoriesGrid.replaceChildren();
+          const box = document.createElement("div");
+          box.className = "state-box state-box--error";
+          box.setAttribute("role", "alert");
+          const h = document.createElement("h3");
+          h.className = "state-title";
+          h.textContent = "Categories unavailable";
+          const p = document.createElement("p");
+          p.textContent = "Run over an HTTP server so data/categories.json can load.";
+          box.append(h, p);
+          categoriesGrid.appendChild(box);
+        }
+      });
+  </script>
+</body>
+</html>
