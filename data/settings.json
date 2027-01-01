@@ -1,0 +1,42 @@
+/* File: data/settings.json */
+{
+  "schemaVersion": "1.0.0",
+  "app": {
+    "name": "INDARTH",
+    "tagline": "Discover More. Explore Better. Get More.",
+    "positioning": "A Smarter Way to Discover Digital & Financial Opportunities.",
+    "defaultCurrency": "INR",
+    "defaultLocale": "en-IN",
+    "isDemo": true
+  },
+  "display": {
+    "defaultTheme": "system",
+    "supportedThemes": ["dark", "light", "system"],
+    "catalogPageSize": 12,
+    "showDemoBadges": true,
+    "showSponsoredLabels": true,
+    "showLocalDisclosures": true,
+    "isDemo": true
+  },
+  "features": {
+    "comparisonEnabled": false,
+    "discoveryAssistant": true,
+    "priceWatch": true,
+    "wishlist": true,
+    "recentlyViewed": true,
+    "localAnalytics": true,
+    "adsEnabled": true,
+    "maxInContentAds": 2,
+    "popupFirstDelayMs": 20000,
+    "popupRepeatIntervalMs": 1800000,
+    "isDemo": true
+  },
+  "disclosures": {
+    "assistant": "Rule-based Discovery Assistant — Not an LLM or live AI service.",
+    "priceWatch": "Target Price Watch — Browser-local tracking, not real-time price monitoring.",
+    "analytics": "Local Analytics — Stored only in this browser.",
+    "contact": "No backend mail server exists. Messages are not automatically submitted or stored on a server.",
+    "financial": "INDARTH is a discovery and promotional platform, not a bank, lender, insurer, or financial adviser.",
+    "isDemo": true
+  }
+}
