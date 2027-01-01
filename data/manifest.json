@@ -1,0 +1,6 @@
+"settings": "data/settings.json",
+"subcategories": "data/subcategories.json",
+"collections": "data/collections.json",
+"banners": "data/banners.json",
+"announcements": "data/announcements.json",
+"seo": "data/seo.json"
