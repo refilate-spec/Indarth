@@ -1,0 +1,189 @@
+<!-- File: pages/privacy.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — INDARTH</title>
+  <meta name="description" content="How INDARTH handles browser-local storage, Local Analytics, and privacy disclosures.">
+  <link rel="canonical" href="./privacy.html">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("indarth_theme") || "system";
+        var theme = saved === "system"
+          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : saved;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/modals.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/ads.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      JavaScript enables interactive controls on this page. The privacy policy text is fully readable without JavaScript.
+    </div>
+  </noscript>
+
+  <header class="site-header" data-site-header>
+    <div class="container flex items-center justify-between gap-3">
+      <a class="brand-link" href="../index.html">INDARTH</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./financial.html">Financial</a>
+        <a href="./digital.html">Digital</a>
+        <a href="./categories.html">Categories</a>
+        <a href="./about.html">About</a>
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <button type="button" class="btn btn-secondary btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobile-nav-drawer" class="mobile-drawer" data-nav-drawer aria-label="Mobile navigation" hidden>
+    <nav class="flex flex-col gap-2 p-4">
+      <a href="../index.html">Home</a>
+      <a href="./financial.html">Financial</a>
+      <a href="./digital.html">Digital</a>
+      <a href="./categories.html">Categories</a>
+      <a href="./about.html">About</a>
+      <a href="./privacy.html" aria-current="page">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </aside>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <nav class="breadcrumb mb-3" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Privacy Policy</span></li>
+      </ol>
+    </nav>
+
+    <section class="page-header">
+      <span class="eyebrow">Privacy &amp; Data</span>
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="page-subtitle">
+        Local-first static architecture with zero backend user accounts and zero third-party tracking beacons.
+      </p>
+    </section>
+
+    <article class="doc-card info-prose">
+      <section>
+        <h2>Browser-Local Storage Only</h2>
+        <p>
+          INDARTH stores preferences such as your selected theme, saved Wishlist, Recently Viewed history, Target Price Watch entries, and popup ad frequency timestamps exclusively in your browser's LocalStorage.
+        </p>
+      </section>
+
+      <section>
+        <h2>Local Analytics Disclosure</h2>
+        <p>
+          Local Analytics — Stored only in this browser. Events recorded by the platform stay in a bounded local ring buffer and are never transmitted to an external server or third-party analytics provider.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-analytics">Export Local Analytics</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-analytics">Clear Local Analytics</button>
+          <span id="analytics-status" class="text-xs text-emerald" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Contact Form Privacy</h2>
+        <p>
+          No backend mail server exists on INDARTH. The Contact page builds a copyable draft and optional mailto link strictly in your browser. Nothing is automatically submitted or stored on a server.
+        </p>
+      </section>
+
+      <section>
+        <h2>External Links &amp; Hosting</h2>
+        <p>
+          When you follow an external link to a provider or advertiser site, that destination operates under its own privacy policy and terms. Static hosting providers (such as Cloudflare Pages, GitHub Pages, or Netlify) may process standard HTTP server access logs.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="container flex flex-wrap items-center justify-between gap-4 py-4">
+      <p class="text-xs text-muted mb-0">INDARTH — Discover More. Explore Better. Get More.</p>
+      <nav class="flex flex-wrap gap-3 text-xs" aria-label="Footer navigation">
+        <a href="./about.html">About</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="./financial-disclaimer.html">Financial Disclaimer</a>
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+
+  <script type="module">
+    import { resolveActiveNavigation } from "../js/router.js";
+    import { applySeoMetadata, buildBreadcrumbJsonLd, resolveCanonicalUrl } from "../js/seo.js";
+    import { trackPageView, exportAnalyticsJson, clearAnalytics } from "../js/analytics.js";
+    import { copyToClipboard } from "../js/utilities.js";
+
+    resolveActiveNavigation(document);
+    applySeoMetadata({
+      title: "Privacy Policy — INDARTH",
+      description: "How INDARTH handles browser-local storage, Local Analytics, and privacy disclosures.",
+      canonicalPath: "pages/privacy.html",
+      schemas: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", url: resolveCanonicalUrl("index.html") },
+          { name: "Privacy Policy", url: resolveCanonicalUrl("pages/privacy.html") }
+        ])
+      ]
+    });
+    trackPageView("privacy");
+
+    const exportBtn = document.getElementById("btn-export-analytics");
+    const clearBtn = document.getElementById("btn-clear-analytics");
+    const statusEl = document.getElementById("analytics-status");
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", async () => {
+        const json = exportAnalyticsJson();
+        const ok = await copyToClipboard(json);
+        if (statusEl) {
+          statusEl.textContent = ok ? "Local analytics JSON copied to clipboard." : "Export prepared (clipboard unavailable).";
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        clearAnalytics();
+        if (statusEl) {
+          statusEl.textContent = "Local analytics buffer cleared from this browser.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
