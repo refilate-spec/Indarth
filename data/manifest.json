@@ -1,6 +1,17 @@
 {
   "schemaVersion": "1.0.0",
   "datasets": {
+    "manifest": "data/manifest.json",
+    "adSettings": "data/ad-settings.json",
+    "ads": "data/ads.json",
+    "products": "data/products.json",
+    "providers": "data/providers.json",
+    "offers": "data/offers.json",
+    "homepage": "data/homepage.json",
+    "navigation": "data/navigation.json",
+    "categories": "data/categories.json",
+    "faq": "data/faq.json",
+    "footer": "data/footer.json",
     "settings": "data/settings.json",
     "subcategories": "data/subcategories.json",
     "collections": "data/collections.json",
