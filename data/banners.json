@@ -1,0 +1,32 @@
+/* File: data/banners.json */
+{
+  "schemaVersion": "1.0.0",
+  "banners": [
+    {
+      "id": "banner-demo-discovery",
+      "placement": "homepage-hero-sub",
+      "label": "Promotional",
+      "title": "Sample Marketplace Discovery Notice",
+      "message": "Demonstration banner content. Verify rates, fees, and eligibility directly with providers.",
+      "ctaLabel": "View Offers",
+      "ctaUrl": "./pages/offers.html",
+      "visible": true,
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "isDemo": true
+    },
+    {
+      "id": "banner-demo-digital",
+      "placement": "catalog-top",
+      "label": "Sponsored",
+      "title": "Featured Digital Software Slot",
+      "message": "Placeholder sponsored slot for static catalog layouts. No live partnership implied.",
+      "ctaLabel": "Explore Digital",
+      "ctaUrl": "./pages/digital.html",
+      "visible": true,
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31",
+      "isDemo": true
+    }
+  ]
+}
