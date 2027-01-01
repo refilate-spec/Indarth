@@ -1,0 +1,158 @@
+<!-- File: pages/terms.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Use — INDARTH</title>
+  <meta name="description" content="Terms governing use of the INDARTH static discovery marketplace.">
+  <link rel="canonical" href="./terms.html">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("indarth_theme") || "system";
+        var theme = saved === "system"
+          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : saved;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/modals.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/ads.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      JavaScript enables interactive navigation on INDARTH. These terms remain readable without JavaScript.
+    </div>
+  </noscript>
+
+  <header class="site-header" data-site-header>
+    <div class="container flex items-center justify-between gap-3">
+      <a class="brand-link" href="../index.html">INDARTH</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./financial.html">Financial</a>
+        <a href="./digital.html">Digital</a>
+        <a href="./about.html">About</a>
+        <a href="./terms.html" aria-current="page">Terms</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme">Theme</button>
+        <button type="button" class="btn btn-secondary btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="mobile-nav-drawer" class="mobile-drawer" data-nav-drawer aria-label="Mobile navigation" hidden>
+    <nav class="flex flex-col gap-2 p-4">
+      <a href="../index.html">Home</a>
+      <a href="./financial.html">Financial</a>
+      <a href="./digital.html">Digital</a>
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html" aria-current="page">Terms</a>
+    </nav>
+  </aside>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <nav class="breadcrumb mb-3" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
+        <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Terms of Use</span></li>
+      </ol>
+    </nav>
+
+    <section class="page-header">
+      <span class="eyebrow">Legal Notice</span>
+      <h1 class="page-title">Terms of Use</h1>
+      <p class="page-subtitle">
+        General terms governing access to the INDARTH static discovery marketplace.
+      </p>
+    </section>
+
+    <article class="doc-card info-prose">
+      <section>
+        <h2>Use of the Platform</h2>
+        <p>
+          INDARTH is provided as an informational discovery and promotional marketplace. You agree to use the site lawfully and independently verify any product, offer, or provider details before making purchasing or financial decisions.
+        </p>
+      </section>
+
+      <section>
+        <h2>Demonstration Listings &amp; Accuracy</h2>
+        <p>
+          Static JSON files may include demonstration entries marked with demo badges. INDARTH does not warrant that listed rates, prices, availability, or promotional terms are real-time, complete, or error-free.
+        </p>
+      </section>
+
+      <section>
+        <h2>Third-Party Destinations</h2>
+        <p>
+          External links navigate to independent third-party websites. INDARTH is not responsible for the content, availability, security, or policies of external providers.
+        </p>
+      </section>
+
+      <section>
+        <h2>Limitation of Liability</h2>
+        <p>
+          To the extent permitted by applicable law, INDARTH is provided "as is" without warranties of any kind and disclaims liability for financial outcomes or decisions made based on marketplace listings.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer" data-site-footer>
+    <div class="container flex flex-wrap items-center justify-between gap-4 py-4">
+      <p class="text-xs text-muted mb-0">INDARTH — Discover More. Explore Better. Get More.</p>
+      <nav class="flex flex-wrap gap-3 text-xs" aria-label="Footer navigation">
+        <a href="./about.html">About</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="./financial-disclaimer.html">Financial Disclaimer</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html" aria-current="page">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+
+  <script type="module">
+    import { resolveActiveNavigation } from "../js/router.js";
+    import { applySeoMetadata, buildBreadcrumbJsonLd, resolveCanonicalUrl } from "../js/seo.js";
+    import { trackPageView } from "../js/analytics.js";
+
+    resolveActiveNavigation(document);
+    applySeoMetadata({
+      title: "Terms of Use — INDARTH",
+      description: "Terms governing use of the INDARTH static discovery marketplace.",
+      canonicalPath: "pages/terms.html",
+      schemas: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", url: resolveCanonicalUrl("index.html") },
+          { name: "Terms of Use", url: resolveCanonicalUrl("pages/terms.html") }
+        ])
+      ]
+    });
+    trackPageView("terms");
+  </script>
+</body>
+</html>
