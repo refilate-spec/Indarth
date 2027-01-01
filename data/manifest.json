@@ -1,6 +1,11 @@
-"settings": "data/settings.json",
-"subcategories": "data/subcategories.json",
-"collections": "data/collections.json",
-"banners": "data/banners.json",
-"announcements": "data/announcements.json",
-"seo": "data/seo.json"
+{
+  "schemaVersion": "1.0.0",
+  "datasets": {
+    "settings": "data/settings.json",
+    "subcategories": "data/subcategories.json",
+    "collections": "data/collections.json",
+    "banners": "data/banners.json",
+    "announcements": "data/announcements.json",
+    "seo": "data/seo.json"
+  }
+}
