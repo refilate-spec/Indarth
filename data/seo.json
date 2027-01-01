@@ -1,0 +1,170 @@
+/* File: data/seo.json */
+{
+  "schemaVersion": "1.0.0",
+  "defaults": {
+    "siteName": "INDARTH",
+    "tagline": "Discover More. Explore Better. Get More.",
+    "description": "A Smarter Way to Discover Digital & Financial Opportunities. Static JSON-driven marketplace for financial products, SaaS tools, software, and digital offers.",
+    "ogType": "website",
+    "ogImage": "./assets/og-indarth.png",
+    "canonicalStrategy": "subdirectory-aware",
+    "robots": "index, follow",
+    "isDemo": true
+  },
+  "structuredData": {
+    "organization": {
+      "enabled": true,
+      "type": "Organization",
+      "name": "INDARTH",
+      "slogan": "Discover More. Explore Better. Get More."
+    },
+    "website": {
+      "enabled": true,
+      "type": "WebSite",
+      "searchPathTemplate": "pages/search.html?q={search_term_string}"
+    },
+    "breadcrumbs": {
+      "enabled": true,
+      "type": "BreadcrumbList"
+    },
+    "product": {
+      "enabled": true,
+      "type": "Product",
+      "includeRatings": false,
+      "includeReviews": false,
+      "includeLiveOffers": false
+    },
+    "faqPage": {
+      "enabled": true,
+      "type": "FAQPage"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "INDARTH — Discover More. Explore Better. Get More.",
+      "description": "Explore financial accounts, credit cards, loans, insurance, SaaS tools, and digital products in one static marketplace.",
+      "canonicalPath": "index.html",
+      "ogType": "website"
+    },
+    "products": {
+      "title": "All Listings — INDARTH Marketplace",
+      "description": "Browse digital and financial marketplace listings with filtering, sorting, and browser-local watchlists.",
+      "canonicalPath": "pages/products.html",
+      "ogType": "website"
+    },
+    "product": {
+      "title": "Listing Details — INDARTH Marketplace",
+      "description": "Inspect product details, provider information, disclosures, and browser-local price tracking.",
+      "canonicalPath": "pages/product.html",
+      "ogType": "product"
+    },
+    "financial": {
+      "title": "Financial Marketplace — INDARTH",
+      "description": "Discover credit cards, secured cards, savings accounts, loans, demat accounts, investments, and insurance listings.",
+      "canonicalPath": "pages/financial.html",
+      "ogType": "website"
+    },
+    "digital": {
+      "title": "Digital Products & SaaS — INDARTH",
+      "description": "Explore SaaS tools, software, online services, affiliate offers, and digital store products.",
+      "canonicalPath": "pages/digital.html",
+      "ogType": "website"
+    },
+    "categories": {
+      "title": "Categories — INDARTH Marketplace",
+      "description": "Browse all financial and digital marketplace categories.",
+      "canonicalPath": "pages/categories.html",
+      "ogType": "website"
+    },
+    "category": {
+      "title": "Category Listings — INDARTH Marketplace",
+      "description": "Explore listings within a selected INDARTH category.",
+      "canonicalPath": "pages/category.html",
+      "ogType": "website"
+    },
+    "providers": {
+      "title": "Providers Directory — INDARTH",
+      "description": "View financial institutions, software vendors, and service providers listed on INDARTH.",
+      "canonicalPath": "pages/providers.html",
+      "ogType": "website"
+    },
+    "provider": {
+      "title": "Provider Profile — INDARTH",
+      "description": "Inspect provider overview, listed categories, and transparency disclosures.",
+      "canonicalPath": "pages/provider.html",
+      "ogType": "profile"
+    },
+    "collections": {
+      "title": "Featured Collections — INDARTH",
+      "description": "Curated groups of digital and financial opportunities.",
+      "canonicalPath": "pages/collections.html",
+      "ogType": "website"
+    },
+    "offers": {
+      "title": "Active Offers — INDARTH Marketplace",
+      "description": "Browse current promotional and affiliate offers. Expired offers are excluded.",
+      "canonicalPath": "pages/offers.html",
+      "ogType": "website"
+    },
+    "search": {
+      "title": "Search — INDARTH Marketplace",
+      "description": "Search across INDARTH categories, providers, collections, and listings.",
+      "canonicalPath": "pages/search.html",
+      "ogType": "website"
+    },
+    "wishlist": {
+      "title": "Saved Wishlist — INDARTH",
+      "description": "View products saved in your browser-local wishlist.",
+      "canonicalPath": "pages/wishlist.html",
+      "ogType": "website"
+    },
+    "recentlyViewed": {
+      "title": "Recently Viewed — INDARTH",
+      "description": "Revisit listings you recently opened in this browser.",
+      "canonicalPath": "pages/recently-viewed.html",
+      "ogType": "website"
+    },
+    "about": {
+      "title": "About INDARTH",
+      "description": "Learn about INDARTH's discovery-first marketplace model and static architecture.",
+      "canonicalPath": "pages/about.html",
+      "ogType": "website"
+    },
+    "contact": {
+      "title": "Contact — INDARTH",
+      "description": "Contact information and client-side message draft helper for INDARTH.",
+      "canonicalPath": "pages/contact.html",
+      "ogType": "website"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions — INDARTH",
+      "description": "Answers about INDARTH listings, browser-local tools, sponsored slots, and disclosures.",
+      "canonicalPath": "pages/faq.html",
+      "ogType": "website"
+    },
+    "privacy": {
+      "title": "Privacy Policy — INDARTH",
+      "description": "How INDARTH handles browser-local storage, analytics, and privacy.",
+      "canonicalPath": "pages/privacy.html",
+      "ogType": "website"
+    },
+    "terms": {
+      "title": "Terms of Use — INDARTH",
+      "description": "Terms governing use of the INDARTH static discovery marketplace.",
+      "canonicalPath": "pages/terms.html",
+      "ogType": "website"
+    },
+    "affiliateDisclosure": {
+      "title": "Affiliate Disclosure — INDARTH",
+      "description": "How promotional placements, sponsored slots, and affiliate links work on INDARTH.",
+      "canonicalPath": "pages/affiliate-disclosure.html",
+      "ogType": "website"
+    },
+    "financialDisclaimer": {
+      "title": "Financial Disclaimer — INDARTH",
+      "description": "Important notice that INDARTH is a discovery platform, not a bank, lender, insurer, or financial adviser.",
+      "canonicalPath": "pages/financial-disclaimer.html",
+      "ogType": "website"
+    }
+  }
+}
