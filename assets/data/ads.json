@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "notice": "Demonstration advertisement records for INDARTH Ad Engine."
+  },
+  "ads": [
+    {
+      "id": "ad-top-01",
+      "advertiser": "CloudEdge Host (Demo)",
+      "campaignId": "camp-top-01",
+      "adType": "banner",
+      "placement": "top_banner",
+      "headline": "Deploy Static Sites in Seconds — Free Starter Tier",
+      "description": "Fast global CDN hosting with automatic HTTPS for HTML, CSS, JS, and JSON apps.",
+      "icon": "fa-server",
+      "destinationUrl": "https://example.com/cloudedge?ad=top",
+      "cta": "Explore Demo",
+      "startDate": "2026-01-01",
+      "expiryDate": "2027-12-31",
+      "priority": 10,
+      "active": true,
+      "disclosureLabel": "Sponsored"
+    },
+    {
+      "id": "ad-incontent-01",
+      "advertiser": "NexusWorks (Demo)",
+      "campaignId": "camp-mid-01",
+      "adType": "in_content",
+      "placement": "in_content",
+      "headline": "Organize Projects Smarter with NexusWorks Suite",
+      "description": "Demonstration sponsored placement showcasing native card integration.",
+      "icon": "fa-cubes",
+      "destinationUrl": "https://example.com/nexusworks?ad=mid",
+      "cta": "Learn More",
+      "startDate": "2026-01-01",
+      "expiryDate": "2027-12-31",
+      "priority": 8,
+      "active": true,
+      "disclosureLabel": "Advertisement"
+    },
+    {
+      "id": "ad-sticky-01",
+      "advertiser": "SkillHub Academy (Demo)",
+      "campaignId": "camp-sticky-01",
+      "adType": "sticky_bottom",
+      "placement": "sticky_bottom",
+      "headline": "Free HTML, Tailwind & JS Track",
+      "description": "Start building zero-build static web apps.",
+      "icon": "fa-bolt",
+      "destinationUrl": "https://example.com/skillhub?ad=sticky",
+      "cta": "View",
+      "startDate": "2026-01-01",
+      "expiryDate": "2027-12-31",
+      "priority": 5,
+      "active": true,
+      "disclosureLabel": "Sponsored"
+    },
+    {
+      "id": "ad-popup-01",
+      "advertiser": "DemoFin Institution",
+      "campaignId": "camp-popup-01",
+      "adType": "popup",
+      "placement": "popup",
+      "headline": "Discover Curated Financial & Digital Offers",
+      "description": "This demonstration popup follows the exact INDARTH timing rule: 20 seconds of active browsing on first visit, and 30 minutes after dismissal.",
+      "icon": "fa-sparkles",
+      "destinationUrl": "https://example.com/demofin?ad=popup",
+      "cta": "Explore Offer",
+      "startDate": "2026-01-01",
+      "expiryDate": "2027-12-31",
+      "priority": 10,
+      "active": true,
+      "disclosureLabel": "Sponsored Advertisement"
+    }
+  ]
+}
