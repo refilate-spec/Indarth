@@ -1,225 +1,1617 @@
-<!-- File: index.html -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INDARTH — Discover More. Explore Better. Get More.</title>
-  <meta name="description" content="A Smarter Way to Discover Digital & Financial Opportunities. Static JSON-driven marketplace for financial products, SaaS tools, software, and digital offers.">
-  <link rel="canonical" href="./index.html">
+  <meta name="description" content="A Smarter Way to Discover Digital & Financial Opportunities. Explore financial products, SaaS, software, business tools, hosting, and educational resources." />
+  <link rel="canonical" href="https://indarth.example/" />
+  <meta property="og:title" content="INDARTH — Digital & Financial Discovery Marketplace" />
+  <meta property="og:description" content="Discover More. Explore Better. Get More." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230A0A0C'/><path d='M32 10L52 24v16L32 54 12 40V24z' fill='none' stroke='%2310B981' stroke-width='4'/><circle cx='32' cy='32' r='8' fill='%23D6B36A'/></svg>" />
+
+  <!-- Anti-flash Theme Script -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("indarth_theme") || "system";
-        var theme = saved === "system"
-          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
-          : saved;
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        const pref = localStorage.getItem('indarth_theme') || 'dark';
+        const isDark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.setAttribute('data-theme', pref);
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.classList.add('dark');
       }
     })();
   </script>
-  <link rel="stylesheet" href="./css/reset.css">
-  <link rel="stylesheet" href="./css/variables.css">
-  <link rel="stylesheet" href="./css/themes.css">
-  <link rel="stylesheet" href="./css/typography.css">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/layout.css">
-  <link rel="stylesheet" href="./css/navigation.css">
-  <link rel="stylesheet" href="./css/components.css">
-  <link rel="stylesheet" href="./css/forms.css">
-  <link rel="stylesheet" href="./css/cards.css">
-  <link rel="stylesheet" href="./css/modals.css">
-  <link rel="stylesheet" href="./css/pages.css">
-  <link rel="stylesheet" href="./css/ads.css">
-  <link rel="stylesheet" href="./css/responsive.css">
-  <link rel="stylesheet" href="./css/utilities.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <noscript>
-    <div class="noscript-banner" role="alert">
-      JavaScript is required for interactive discovery, filtering, and browser-local features on INDARTH.
-    </div>
-  </noscript>
 
-  <header class="site-header" data-site-header>
-    <div class="container flex items-center justify-between gap-3">
-      <a class="brand-link" href="./index.html">INDARTH</a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="./index.html" aria-current="page">Home</a>
-        <a href="./pages/financial.html">Financial</a>
-        <a href="./pages/digital.html">Digital</a>
-        <a href="./pages/categories.html">Categories</a>
-        <a href="./pages/providers.html">Providers</a>
-        <a href="./pages/collections.html">Collections</a>
-        <a href="./pages/offers.html">Offers</a>
-        <a href="./pages/search.html">Search</a>
+  <!-- Tailwind CSS Play CDN (Development) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              indarth: {
+                bg: '#0A0A0C',
+                bg2: '#121216',
+                card: '#19191F',
+                emerald: '#10B981',
+                gold: '#D6B36A',
+                text: '#F5F5F5',
+                muted: '#A1A1AA',
+                border: '#292930'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Flowbite CSS & JS (Selective enhancement with graceful fallback) -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-main: #f4f5f7;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+      --accent-emerald: #10b981;
+      --accent-gold: #b89242;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    html.dark {
+      --bg-main: #0a0a0c;
+      --bg-secondary: #121216;
+      --bg-card: #19191f;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a1a1aa;
+      --border-color: #292930;
+      --accent-emerald: #10b981;
+      --accent-gold: #d6b36a;
+      --glass-bg: rgba(18, 18, 22, 0.84);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: var(--border-color);
+    }
+
+    .indarth-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .indarth-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .indarth-muted { color: var(--text-secondary); }
+    .indarth-border { border-color: var(--border-color); }
+    .indarth-bg2 { background-color: var(--bg-secondary); }
+    .gold-text { color: var(--accent-gold); }
+    .emerald-text { color: var(--accent-emerald); }
+
+    .hero-gradient {
+      background:
+        radial-gradient(600px circle at 15% 20%, rgba(16, 185, 129, 0.14), transparent 55%),
+        radial-gradient(500px circle at 85% 30%, rgba(214, 179, 106, 0.12), transparent 55%),
+        var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid #10b981;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-16 lg:pb-0">
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="hidden border-b indarth-border indarth-bg2 text-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-3 overflow-hidden">
+      <span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold uppercase tracking-wide text-[10px]">Live</span>
+      <div class="marquee-wrap overflow-hidden flex-1">
+        <div id="marquee-track" class="marquee-track whitespace-nowrap"></div>
+      </div>
+      <button id="dismiss-announcement" type="button" aria-label="Dismiss announcement" class="shrink-0 indarth-muted hover:text-emerald-400 p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-surface border-b">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile menu + Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-lg indarth-card">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="#/" class="flex items-center gap-2 group" data-nav="/">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+            <i class="fa-solid fa-compass text-emerald-400 text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-wider text-base flex items-center gap-1">
+              <span>INDARTH</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D6B36A]"></span>
+            </div>
+            <div class="text-[10px] indarth-muted hidden sm:block">Discovery Marketplace</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#/" data-nav="/" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Home</a>
+        <a href="#/digital" data-nav="/digital" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Digital</a>
+        <a href="#/financial" data-nav="/financial" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Financial</a>
+        <a href="#/software" data-nav="/software" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Software</a>
+        <a href="#/business" data-nav="/business" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Business</a>
+        <a href="#/education" data-nav="/education" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Education</a>
+        <a href="#/offers" data-nav="/offers" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Offers</a>
+        <a href="#/explore" data-nav="/explore" class="nav-link px-3 py-1.5 rounded-lg hover:bg-emerald-500/10">Explore</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme">Theme</button>
-        <button type="button" class="btn btn-secondary btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer">Menu</button>
+
+      <!-- Global Search -->
+      <div class="relative flex-1 max-w-xs hidden md:block">
+        <label for="global-search-input" class="sr-only">Search products, categories, providers</label>
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 indarth-muted text-xs"></i>
+        <input id="global-search-input" type="search" autocomplete="off" placeholder="Search tools, cards, SaaS..." class="w-full pl-9 pr-8 py-2 text-sm rounded-xl indarth-bg2 border indarth-border focus:border-emerald-500 focus:ring-0" />
+        <button id="global-search-clear" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 indarth-muted hover:text-emerald-400 text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="search-suggestions" class="hidden absolute left-0 right-0 mt-2 indarth-card p-2 shadow-2xl z-50 max-h-96 overflow-y-auto"></div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="mobile-search-toggle" type="button" aria-label="Search" class="md:hidden p-2 rounded-lg indarth-card">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button id="theme-toggle-btn" type="button" title="Switch Theme" aria-label="Switch Theme" class="p-2 rounded-lg indarth-card hover:text-emerald-400">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#/notifications" aria-label="Notifications" class="relative p-2 rounded-lg indarth-card hover:text-emerald-400">
+          <i class="fa-regular fa-bell"></i>
+          <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-bold flex items-center justify-center">0</span>
+        </a>
+        <a href="#/wishlist" aria-label="Wishlist" class="relative p-2 rounded-lg indarth-card hover:text-emerald-400 hidden sm:flex">
+          <i class="fa-regular fa-bookmark"></i>
+          <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D6B36A] text-black text-[10px] font-bold flex items-center justify-center">0</span>
+        </a>
+        <a href="#/activity" aria-label="My Activity" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg indarth-card text-xs font-semibold hover:text-emerald-400">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="hidden xl:inline">Activity</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Search Expand -->
+    <div id="mobile-search-panel" class="hidden md:hidden px-3 pb-3 border-t indarth-border pt-2">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 indarth-muted text-xs"></i>
+        <input id="mobile-search-input" type="search" placeholder="Search products, offers, providers..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl indarth-bg2 border indarth-border" />
       </div>
     </div>
   </header>
 
-  <aside id="mobile-nav-drawer" class="mobile-drawer" data-nav-drawer aria-label="Mobile navigation" hidden>
-    <nav class="flex flex-col gap-2 p-4">
-      <a href="./index.html" aria-current="page">Home</a>
-      <a href="./pages/financial.html">Financial</a>
-      <a href="./pages/digital.html">Digital</a>
-      <a href="./pages/categories.html">Categories</a>
-      <a href="./pages/providers.html">Providers</a>
-      <a href="./pages/collections.html">Collections</a>
-      <a href="./pages/offers.html">Offers</a>
-      <a href="./pages/wishlist.html">Wishlist</a>
-      <a href="./pages/recently-viewed.html">Recently Viewed</a>
-      <a href="./pages/search.html">Search</a>
-      <a href="./pages/about.html">About</a>
-      <a href="./pages/contact.html">Contact</a>
-    </nav>
-  </aside>
-
-  <main id="main-content" class="page-shell" tabindex="-1">
-    <section class="hero-section">
-      <span class="eyebrow">INDARTH Marketplace</span>
-      <h1 class="page-title">Discover More. Explore Better. Get More.</h1>
-      <p class="page-subtitle">
-        A Smarter Way to Discover Digital &amp; Financial Opportunities. Browse cards, loans, savings accounts, demat accounts, insurance, SaaS tools, software, and digital offers.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="./pages/financial.html">Explore Financial</a>
-        <a class="btn btn-secondary btn-lg" href="./pages/digital.html">Explore Digital &amp; SaaS</a>
-        <a class="btn btn-ghost btn-lg" href="./pages/search.html">Search Directory</a>
-      </div>
-      <div class="disclosure-bar" role="note">
-        <span class="badge badge-emerald">Rule-Based</span>
-        <span>Rule-based Discovery Assistant — Not an LLM or live AI service.</span>
-        <span class="badge badge-amber">Disclosure</span>
-        <span>INDARTH is a discovery and promotional platform, not a bank, lender, insurer, or financial adviser.</span>
-      </div>
-    </section>
-
-    <div class="ad-slot-wrapper" data-ad-slot="in-content-1" data-empty="true" aria-label="Sponsored placement"></div>
-
-    <section class="section-block" aria-label="Featured collections">
-      <div class="section-head">
-        <h2 class="section-title">Featured Collections</h2>
-        <a class="btn btn-ghost btn-sm" href="./pages/collections.html">View All</a>
-      </div>
-      <div class="grid-auto-fit" data-featured-collections>
-        <div class="state-box state-box--loading" role="status" aria-busy="true">
-          <h3 class="state-title">Loading collections</h3>
-          <p>Fetching data/collections.json...</p>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm">
+    <aside id="mobile-drawer" class="w-72 max-w-[85vw] h-full indarth-bg2 border-r indarth-border p-4 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b indarth-border">
+          <span class="font-extrabold tracking-wider text-base">INDARTH <span class="gold-text">•</span></span>
+          <button id="close-drawer-btn" type="button" aria-label="Close menu" class="p-2 rounded-lg indarth-card">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="mt-4 space-y-1 text-sm font-medium">
+          <a href="#/" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-house w-4"></i> Home</a>
+          <a href="#/explore" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-compass w-4"></i> Explore All</a>
+          <a href="#/digital" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-laptop-code w-4"></i> Digital</a>
+          <a href="#/financial" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-building-columns w-4"></i> Financial</a>
+          <a href="#/software" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-cubes w-4"></i> Software & SaaS</a>
+          <a href="#/business" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-briefcase w-4"></i> Business Tools</a>
+          <a href="#/education" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-graduation-cap w-4"></i> Education</a>
+          <a href="#/offers" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-tags w-4"></i> Offers</a>
+          <a href="#/categories" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-layer-group w-4"></i> Categories</a>
+          <a href="#/collections" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-folder-open w-4"></i> Collections</a>
+          <a href="#/providers" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-building w-4"></i> Providers</a>
+          <a href="#/wishlist" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-regular fa-bookmark w-4"></i> Wishlist</a>
+          <a href="#/activity" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-solid fa-clock-rotate-left w-4"></i> My Activity</a>
+          <a href="#/notifications" class="drawer-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/10"><i class="fa-regular fa-bell w-4"></i> Notifications</a>
         </div>
       </div>
-    </section>
-
-    <section class="section-block" aria-label="Popular categories">
-      <div class="section-head">
-        <h2 class="section-title">Browse Categories</h2>
-        <a class="btn btn-ghost btn-sm" href="./pages/categories.html">All Categories</a>
-      </div>
-      <div class="grid-auto-fit" data-featured-categories>
-        <div class="state-box state-box--loading" role="status" aria-busy="true">
-          <h3 class="state-title">Loading categories</h3>
-          <p>Fetching data/categories.json...</p>
+      <div class="pt-4 border-t indarth-border text-xs indarth-muted">
+        <div class="mb-2 font-semibold">Theme Mode</div>
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" data-set-theme="dark" class="py-1.5 rounded-lg indarth-card">Dark</button>
+          <button type="button" data-set-theme="light" class="py-1.5 rounded-lg indarth-card">Light</button>
+          <button type="button" data-set-theme="system" class="py-1.5 rounded-lg indarth-card">System</button>
         </div>
       </div>
-    </section>
+    </aside>
+  </div>
 
-    <div class="ad-slot-wrapper" data-ad-slot="in-content-2" data-empty="true" aria-label="Sponsored placement"></div>
+  <!-- Top Banner Ad Slot -->
+  <div id="top-ad-slot" class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 w-full"></div>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+    <div id="loading-skeleton" class="space-y-4">
+      <div class="h-44 rounded-2xl indarth-card animate-pulse"></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="h-32 rounded-xl indarth-card animate-pulse"></div>
+        <div class="h-32 rounded-xl indarth-card animate-pulse"></div>
+        <div class="h-32 rounded-xl indarth-card animate-pulse"></div>
+        <div class="h-32 rounded-xl indarth-card animate-pulse"></div>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer" data-site-footer>
-    <div class="container flex flex-wrap items-center justify-between gap-4 py-4">
-      <p class="text-xs text-muted mb-0">INDARTH — Discover More. Explore Better. Get More.</p>
-      <nav class="flex flex-wrap gap-3 text-xs" aria-label="Footer navigation">
-        <a href="./pages/about.html">About</a>
-        <a href="./pages/faq.html">FAQ</a>
-        <a href="./pages/affiliate-disclosure.html">Affiliate Disclosure</a>
-        <a href="./pages/financial-disclaimer.html">Financial Disclaimer</a>
-        <a href="./pages/privacy.html">Privacy</a>
-        <a href="./pages/terms.html">Terms</a>
-        <a href="./pages/contact.html">Contact</a>
-      </nav>
+  <!-- Footer -->
+  <footer class="border-t indarth-border indarth-bg2 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div class="col-span-2 md:col-span-1">
+          <div class="font-extrabold text-lg tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-compass text-emerald-400"></i> INDARTH
+          </div>
+          <p class="mt-2 indarth-muted text-xs leading-relaxed">
+            Discover More. Explore Better. Get More. A Smarter Way to Discover Digital & Financial Opportunities.
+          </p>
+          <p class="mt-3 text-[11px] indarth-muted">
+            INDARTH is a discovery platform. Financial products are issued by their respective institutions.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-3 text-xs uppercase tracking-wider gold-text">Explore</h3>
+          <ul class="space-y-2 text-xs indarth-muted">
+            <li><a href="#/explore" class="hover:text-emerald-400">All Opportunities</a></li>
+            <li><a href="#/categories" class="hover:text-emerald-400">Categories</a></li>
+            <li><a href="#/offers" class="hover:text-emerald-400">Latest Offers</a></li>
+            <li><a href="#/collections" class="hover:text-emerald-400">Collections</a></li>
+            <li><a href="#/providers" class="hover:text-emerald-400">Providers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-3 text-xs uppercase tracking-wider gold-text">Domains</h3>
+          <ul class="space-y-2 text-xs indarth-muted">
+            <li><a href="#/financial" class="hover:text-emerald-400">Financial Products</a></li>
+            <li><a href="#/digital" class="hover:text-emerald-400">Digital Products</a></li>
+            <li><a href="#/software" class="hover:text-emerald-400">Software & SaaS</a></li>
+            <li><a href="#/business" class="hover:text-emerald-400">Business Tools</a></li>
+            <li><a href="#/education" class="hover:text-emerald-400">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-3 text-xs uppercase tracking-wider gold-text">Disclosures</h3>
+          <ul class="space-y-2 text-xs indarth-muted">
+            <li><a href="#/about" class="hover:text-emerald-400">About INDARTH</a></li>
+            <li><a href="#/privacy" class="hover:text-emerald-400">Privacy Policy</a></li>
+            <li><a href="#/terms" class="hover:text-emerald-400">Terms & Conditions</a></li>
+            <li><a href="#/affiliate-disclosure" class="hover:text-emerald-400">Affiliate Disclosure</a></li>
+            <li><a href="#/advertising-disclosure" class="hover:text-emerald-400">Advertising Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t indarth-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs indarth-muted">
+        <div>© <span id="footer-year">2027</span> INDARTH. Demonstration Marketplace Dataset.</div>
+        <div>No account login required • Local browser personalization</div>
+      </div>
     </div>
   </footer>
 
-  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+  <!-- Mobile Sticky Bottom Nav -->
+  <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-surface border-t h-16 grid grid-cols-5 text-[10px] font-medium">
+    <a href="#/" class="flex flex-col items-center justify-center gap-1 hover:text-emerald-400"><i class="fa-solid fa-house text-sm"></i><span>Home</span></a>
+    <a href="#/explore" class="flex flex-col items-center justify-center gap-1 hover:text-emerald-400"><i class="fa-solid fa-compass text-sm"></i><span>Explore</span></a>
+    <a href="#/categories" class="flex flex-col items-center justify-center gap-1 hover:text-emerald-400"><i class="fa-solid fa-layer-group text-sm"></i><span>Categories</span></a>
+    <a href="#/offers" class="flex flex-col items-center justify-center gap-1 hover:text-emerald-400"><i class="fa-solid fa-tags text-sm"></i><span>Offers</span></a>
+    <a href="#/wishlist" class="flex flex-col items-center justify-center gap-1 hover:text-emerald-400"><i class="fa-regular fa-bookmark text-sm"></i><span>Saved</span></a>
+  </nav>
 
+  <!-- Sticky Bottom Ad -->
+  <div id="sticky-ad-container" class="hidden fixed bottom-16 lg:bottom-4 left-3 right-3 lg:left-auto lg:right-4 lg:w-96 z-40"></div>
+
+  <!-- Quick View / Generic Modal -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="modal-content" class="indarth-card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 relative shadow-2xl"></div>
+  </div>
+
+  <!-- Popup Ad Modal (20s first, 30m subsequent) -->
+  <div id="popup-ad-root" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Sponsored Advertisement">
+    <div id="popup-ad-content" class="indarth-card w-full max-w-md overflow-hidden relative shadow-2xl border border-[#D6B36A]/40"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="hidden fixed bottom-20 lg:bottom-6 right-4 z-30 w-10 h-10 rounded-full bg-emerald-500 text-black shadow-lg items-center justify-center hover:bg-emerald-400">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Flowbite JS (Optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js" defer></script>
+
+  <!-- INDARTH Core ES Module Application -->
   <script type="module">
-    import { resolveActiveNavigation } from "./js/router.js";
-    import { loadCategories, renderCategoryCards } from "./js/categories.js";
-    import { loadCollections, renderCollectionCards } from "./js/collections.js";
-    import {
-      applySeoMetadata,
-      buildOrganizationJsonLd,
-      buildWebSiteJsonLd,
-      resolveCanonicalUrl
-    } from "./js/seo.js";
-    import { trackPageView } from "./js/analytics.js";
+    /* =====================================================================
+       INDARTH CONFIG (Batches 01-15 Unified)
+    ===================================================================== */
+    const APP_CONFIG = {
+      name: 'INDARTH',
+      tagline: 'Discover More. Explore Better. Get More.',
+      positioning: 'A Smarter Way to Discover Digital & Financial Opportunities.',
+      dataPaths: {
+        products: 'assets/data/products.json',
+        ads: 'assets/data/ads.json'
+      },
+      announcements: [
+        { text: 'Welcome to INDARTH — Explore curated digital tools, SaaS & financial discovery listings.', link: '#/explore' },
+        { text: 'New demonstration offers added across Hosting, AI Tools & Business Productivity.', link: '#/offers' },
+        { text: 'No account login required: Wishlist, Likes & Collections stay privately in your browser.', link: '#/activity' }
+      ],
+      faqs: [
+        { q: 'Does INDARTH provide financial products directly?', a: 'No. INDARTH is a discovery and informational marketplace. Financial products, credit cards, and accounts are provided solely by their respective institutions.' },
+        { q: 'Are ratings or reviews fabricated on INDARTH?', a: 'No. INDARTH does not display fabricated ratings, fake reviews, or unverified commission figures.' },
+        { q: 'How are my Wishlist, Likes, and Collections saved?', a: 'All personalization data is stored locally in your browser using LocalStorage without requiring an account or login.' },
+        { q: 'How are Sponsored placements labeled?', a: 'Every paid or sponsored placement is clearly labeled as "Sponsored" or "Advertisement" and uses nofollow sponsored link attributes.' }
+      ],
+      popup: {
+        firstDelayMs: 20 * 1000,          // 20 seconds active browsing
+        subsequentIntervalMs: 30 * 60 * 1000 // 30 minutes after dismissal
+      }
+    };
 
-    resolveActiveNavigation(document);
+    /* =====================================================================
+       SAFE UTILITIES & STORAGE
+    ===================================================================== */
+    const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
 
-    const homeUrl = resolveCanonicalUrl("index.html");
-    const searchTemplate = `${resolveCanonicalUrl("pages/search.html")}?q={search_term_string}`;
+    const safeUrl = (url, fallback = '#/') => {
+      if (!url || typeof url !== 'string') return fallback;
+      const trimmed = url.trim();
+      if (trimmed.startsWith('#/') || trimmed.startsWith('/')) return trimmed;
+      try {
+        const parsed = new URL(trimmed);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    };
 
-    applySeoMetadata({
-      title: "INDARTH — Discover More. Explore Better. Get More.",
-      description: "A Smarter Way to Discover Digital & Financial Opportunities. Static JSON-driven marketplace for financial products, SaaS tools, software, and digital offers.",
-      canonicalPath: "index.html",
-      schemas: [
-        buildOrganizationJsonLd(homeUrl),
-        buildWebSiteJsonLd(homeUrl, searchTemplate)
-      ]
-    });
+    const storage = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Graceful degradation if LocalStorage is unavailable
+        }
+      }
+    };
 
-    trackPageView("home");
+    const formatDate = (iso) => {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
 
-    const collectionsGrid = document.querySelector("[data-featured-collections]");
-    const categoriesGrid = document.querySelector("[data-featured-categories]");
+    const isDateActive = (start, expiry) => {
+      const now = Date.now();
+      if (start && new Date(start).getTime() > now) return false;
+      if (expiry && new Date(expiry).getTime() < now) return false;
+      return true;
+    };
 
-    loadCollections()
-      .then((collections) => {
-        renderCollectionCards(collectionsGrid, collections, { featuredOnly: true });
-      })
-      .catch(() => {
-        if (collectionsGrid) {
-          collectionsGrid.replaceChildren();
-          const box = document.createElement("div");
-          box.className = "state-box state-box--error";
-          box.setAttribute("role", "alert");
-          const h = document.createElement("h3");
-          h.className = "state-title";
-          h.textContent = "Collections unavailable";
-          const p = document.createElement("p");
-          p.textContent = "Run over an HTTP server so data/collections.json can load.";
-          box.append(h, p);
-          collectionsGrid.appendChild(box);
+    const daysUntil = (iso) => {
+      if (!iso) return null;
+      const diff = new Date(iso).getTime() - Date.now();
+      return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    };
+
+    /* =====================================================================
+       CENTRALIZED APPLICATION STATE
+    ===================================================================== */
+    const state = {
+      products: [],
+      categories: [],
+      providers: [],
+      collections: [],
+      ads: [],
+      dataError: null,
+      route: '/',
+      query: {},
+      filters: { category: '', subcategory: '', provider: '', pricingType: 'all', featured: false, search: '' },
+      sort: 'relevance',
+      viewMode: storage.get('indarth_view', 'grid'),
+      wishlist: storage.get('indarth_wishlist', []),
+      likes: storage.get('indarth_likes', []),
+      recent: storage.get('indarth_recent', []),
+      searchHistory: storage.get('indarth_search_history', []),
+      userCollections: storage.get('indarth_user_collections', []),
+      priceWatches: storage.get('indarth_price_watches', {}),
+      notifications: storage.get('indarth_notifications', [
+        { id: 'n1', title: 'Welcome to INDARTH', message: 'Explore verified demo listings across Digital & Financial categories.', read: false, date: new Date().toISOString() }
+      ]),
+      adStats: storage.get('indarth_ad_stats', { impressions: {}, clicks: {}, dismissals: {} }),
+      stickyAdDismissed: sessionStorage.getItem('indarth_sticky_dismissed') === '1'
+    };
+
+    /* =====================================================================
+       TOAST & NOTIFICATIONS
+    ===================================================================== */
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const color = type === 'success' ? 'border-emerald-500/60 text-emerald-400' : type === 'error' ? 'border-red-500/60 text-red-400' : 'border-[#D6B36A]/60 gold-text';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto indarth-card px-4 py-3 text-xs font-medium shadow-xl border ${color} flex items-center gap-2`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${esc(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function addNotification(title, message) {
+      state.notifications.unshift({ id: 'n_' + Date.now(), title, message, read: false, date: new Date().toISOString() });
+      state.notifications = state.notifications.slice(0, 30);
+      storage.set('indarth_notifications', state.notifications);
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const wBadge = document.getElementById('wishlist-badge');
+      const nBadge = document.getElementById('notif-badge');
+      if (wBadge) {
+        wBadge.textContent = state.wishlist.length;
+        wBadge.classList.toggle('hidden', state.wishlist.length === 0);
+      }
+      const unread = state.notifications.filter(n => !n.read).length;
+      if (nBadge) {
+        nBadge.textContent = unread;
+        nBadge.classList.toggle('hidden', unread === 0);
+      }
+    }
+
+    /* =====================================================================
+       THEME ENGINE (Dark / Light / System)
+    ===================================================================== */
+    function applyTheme(mode) {
+      const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.setAttribute('data-theme', mode);
+      storage.set('indarth_theme', mode);
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.className = mode === 'light' ? 'fa-solid fa-sun' : mode === 'system' ? 'fa-solid fa-desktop' : 'fa-solid fa-moon';
+    }
+
+    function cycleTheme() {
+      const cur = storage.get('indarth_theme', 'dark');
+      const next = cur === 'dark' ? 'light' : cur === 'light' ? 'system' : 'dark';
+      applyTheme(next);
+      showToast(`Theme switched to ${next} mode`);
+    }
+
+    /* =====================================================================
+       DATA LOADER & NORMALIZER
+    ===================================================================== */
+    async function loadMarketplaceData() {
+      try {
+        const [prodRes, adRes] = await Promise.all([
+          fetch(APP_CONFIG.dataPaths.products, { cache: 'no-cache' }),
+          fetch(APP_CONFIG.dataPaths.ads, { cache: 'no-cache' }).catch(() => null)
+        ]);
+
+        if (!prodRes.ok) throw new Error(`Failed to load products.json (${prodRes.status})`);
+        const prodData = await prodRes.json();
+
+        state.categories = Array.isArray(prodData.categories) ? prodData.categories : [];
+        state.providers = Array.isArray(prodData.providers) ? prodData.providers : [];
+        state.collections = Array.isArray(prodData.collections) ? prodData.collections : [];
+        state.products = (Array.isArray(prodData.products) ? prodData.products : []).map(p => ({
+          id: String(p.id || ''),
+          slug: String(p.slug || p.id || ''),
+          name: String(p.name || 'Untitled Listing'),
+          shortDescription: String(p.shortDescription || ''),
+          fullDescription: String(p.fullDescription || p.shortDescription || ''),
+          category: String(p.category || 'general'),
+          subcategory: String(p.subcategory || ''),
+          providerId: String(p.providerId || ''),
+          icon: String(p.icon || 'fa-cube'),
+          features: Array.isArray(p.features) ? p.features : [],
+          benefits: Array.isArray(p.benefits) ? p.benefits : [],
+          eligibility: String(p.eligibility || ''),
+          pricing: p.pricing || { display: 'Check Provider', numeric: null, isFree: false },
+          commission: p.commission || null,
+          officialUrl: safeUrl(p.officialUrl, ''),
+          affiliateUrl: safeUrl(p.affiliateUrl, ''),
+          ctaText: String(p.ctaText || 'Visit Provider'),
+          tags: Array.isArray(p.tags) ? p.tags : [],
+          offer: p.offer || null,
+          featured: Boolean(p.featured),
+          trending: Boolean(p.trending),
+          popular: Boolean(p.popular),
+          newArrival: Boolean(p.newArrival),
+          sponsored: Boolean(p.sponsored),
+          verified: Boolean(p.verified),
+          availability: String(p.availability || 'Available'),
+          createdAt: p.createdAt || '',
+          expiryDate: p.expiryDate || null
+        }));
+
+        if (adRes && adRes.ok) {
+          const adData = await adRes.json();
+          state.ads = (Array.isArray(adData.ads) ? adData.ads : []).filter(a => a && a.active && isDateActive(a.startDate, a.expiryDate));
+        }
+      } catch (err) {
+        state.dataError = err.message || 'Unable to load marketplace data.';
+      }
+    }
+
+    /* =====================================================================
+       ADVERTISING ENGINE
+    ===================================================================== */
+    function trackAd(type, adId) {
+      if (!adId) return;
+      state.adStats[type] = state.adStats[type] || {};
+      state.adStats[type][adId] = (state.adStats[type][adId] || 0) + 1;
+      storage.set('indarth_ad_stats', state.adStats);
+    }
+
+    function getEligibleAds(placement) {
+      return state.ads
+        .filter(a => a.placement === placement && isDateActive(a.startDate, a.expiryDate))
+        .sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    }
+
+    function renderBannerAd(placement) {
+      const list = getEligibleAds(placement);
+      if (!list.length) return '';
+      const ad = list[0];
+      trackAd('impressions', ad.id);
+      return `
+        <div class="indarth-card p-3 sm:p-4 border border-[#D6B36A]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#D6B36A]/15 gold-text flex items-center justify-center shrink-0">
+              <i class="fa-solid ${esc(ad.icon || 'fa-bullhorn')}"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#D6B36A]/15 gold-text text-[10px] font-semibold uppercase tracking-wide">${esc(ad.disclosureLabel || 'Sponsored')}</span>
+                <span class="text-[11px] indarth-muted">${esc(ad.advertiser)}</span>
+              </div>
+              <div class="font-semibold text-sm mt-1">${esc(ad.headline)}</div>
+              <p class="text-xs indarth-muted mt-0.5">${esc(ad.description)}</p>
+            </div>
+          </div>
+          <a href="${safeUrl(ad.destinationUrl, '#/')}" target="_blank" rel="nofollow sponsored noopener" data-ad-click="${esc(ad.id)}" class="shrink-0 px-4 py-2 rounded-lg bg-[#D6B36A] text-black text-xs font-bold hover:opacity-90">
+            ${esc(ad.cta || 'Learn More')} <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+          </a>
+        </div>`;
+    }
+
+    function renderStickyAd() {
+      const container = document.getElementById('sticky-ad-container');
+      if (!container || state.stickyAdDismissed) return;
+      const list = getEligibleAds('sticky_bottom');
+      if (!list.length) return;
+      const ad = list[0];
+      trackAd('impressions', ad.id);
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="indarth-card p-3 shadow-2xl border border-[#D6B36A]/40 flex items-center gap-3 relative">
+          <button id="dismiss-sticky-ad" type="button" aria-label="Close advertisement" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-black border indarth-border text-white text-xs flex items-center justify-center hover:text-emerald-400">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid ${esc(ad.icon || 'fa-bolt')}"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[9px] uppercase font-bold gold-text">${esc(ad.disclosureLabel || 'Sponsored')}</div>
+            <div class="text-xs font-semibold truncate">${esc(ad.headline)}</div>
+          </div>
+          <a href="${safeUrl(ad.destinationUrl, '#/')}" target="_blank" rel="nofollow sponsored noopener" data-ad-click="${esc(ad.id)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 text-black text-xs font-bold">
+            ${esc(ad.cta || 'View')}
+          </a>
+        </div>`;
+      document.getElementById('dismiss-sticky-ad')?.addEventListener('click', () => {
+        container.classList.add('hidden');
+        state.stickyAdDismissed = true;
+        sessionStorage.setItem('indarth_sticky_dismissed', '1');
+        trackAd('dismissals', ad.id);
+      });
+    }
+
+    /* Popup Ad Engine: 20s first active browsing, 30m after dismissal */
+    function initPopupAdEngine() {
+      const popupAds = getEligibleAds('popup');
+      if (!popupAds.length) return;
+      const ad = popupAds[0];
+      const dismissedAt = Number(storage.get('indarth_popup_dismissed_at', 0));
+      const requiredWait = dismissedAt > 0
+        ? Math.max(0, (dismissedAt + APP_CONFIG.popup.subsequentIntervalMs) - Date.now())
+        : APP_CONFIG.popup.firstDelayMs;
+
+      let remaining = requiredWait;
+      let lastTick = Date.now();
+      let shown = false;
+
+      const timer = setInterval(() => {
+        if (shown) { clearInterval(timer); return; }
+        if (document.hidden) { lastTick = Date.now(); return; }
+        const now = Date.now();
+        remaining -= (now - lastTick);
+        lastTick = now;
+        if (remaining <= 0) {
+          shown = true;
+          clearInterval(timer);
+          showPopupAd(ad);
+        }
+      }, 1000);
+    }
+
+    function showPopupAd(ad) {
+      const root = document.getElementById('popup-ad-root');
+      const content = document.getElementById('popup-ad-content');
+      if (!root || !content) return;
+      trackAd('impressions', ad.id);
+      content.innerHTML = `
+        <button id="close-popup-ad" type="button" aria-label="Close popup" class="absolute top-3 right-3 w-8 h-8 rounded-full indarth-bg2 border indarth-border flex items-center justify-center hover:text-emerald-400">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="p-6">
+          <span class="px-2 py-0.5 rounded bg-[#D6B36A]/15 gold-text text-[10px] font-bold uppercase tracking-wider">${esc(ad.disclosureLabel || 'Sponsored Advertisement')}</span>
+          <h3 class="text-lg font-bold mt-3">${esc(ad.headline)}</h3>
+          <p class="text-xs indarth-muted mt-2 leading-relaxed">${esc(ad.description)}</p>
+          <div class="text-[11px] indarth-muted mt-3">Advertiser: <span class="font-medium">${esc(ad.advertiser)}</span></div>
+          <div class="mt-5 flex items-center gap-2">
+            <a href="${safeUrl(ad.destinationUrl, '#/')}" target="_blank" rel="nofollow sponsored noopener" data-ad-click="${esc(ad.id)}" class="flex-1 text-center py-2.5 rounded-xl bg-emerald-500 text-black text-sm font-bold hover:bg-emerald-400">
+              ${esc(ad.cta || 'Explore Offer')}
+            </a>
+            <button id="later-popup-ad" type="button" class="px-4 py-2.5 rounded-xl indarth-bg2 border indarth-border text-xs font-semibold">
+              Close
+            </button>
+          </div>
+        </div>`;
+      root.classList.remove('hidden');
+      const close = () => {
+        root.classList.add('hidden');
+        storage.set('indarth_popup_dismissed_at', Date.now());
+        trackAd('dismissals', ad.id);
+      };
+      document.getElementById('close-popup-ad')?.addEventListener('click', close);
+      document.getElementById('later-popup-ad')?.addEventListener('click', close);
+    }
+
+    /* =====================================================================
+       UI COMPONENT BUILDERS
+    ===================================================================== */
+    const getCategoryName = (id) => state.categories.find(c => c.id === id)?.name || id;
+    const getProviderName = (id) => state.providers.find(p => p.id === id)?.name || id;
+
+    function productCard(p, listMode = false) {
+      const isSaved = state.wishlist.includes(p.id);
+      const isLiked = state.likes.includes(p.id);
+      const expDays = daysUntil(p.expiryDate);
+      const priceLabel = p.pricing?.isFree ? 'Free' : (p.pricing?.display || 'Check Provider');
+
+      return `
+        <article class="indarth-card p-4 flex ${listMode ? 'flex-col sm:flex-row sm:items-center gap-4' : 'flex-col h-full'} relative">
+          <div class="flex items-start justify-between gap-3 ${listMode ? 'sm:w-1/3' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                <i class="fa-solid ${esc(p.icon)} text-emerald-400 text-lg"></i>
+              </div>
+              <div class="min-w-0">
+                <a href="#/product/${encodeURIComponent(p.slug)}" class="font-bold text-sm hover:text-emerald-400 line-clamp-1">${esc(p.name)}</a>
+                <div class="text-[11px] indarth-muted truncate">${esc(getProviderName(p.providerId))} • ${esc(getCategoryName(p.category))}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-like="${esc(p.id)}" aria-label="Like product" class="p-1.5 rounded-lg hover:bg-emerald-500/10 ${isLiked ? 'text-emerald-400' : 'indarth-muted'}">
+                <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+              </button>
+              <button type="button" data-wishlist="${esc(p.id)}" aria-label="Save to wishlist" class="p-1.5 rounded-lg hover:bg-emerald-500/10 ${isSaved ? 'gold-text' : 'indarth-muted'}">
+                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="${listMode ? 'flex-1' : 'mt-3 flex-1 flex flex-col'}">
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${p.pricing?.isFree ? 'bg-emerald-500/15 text-emerald-400' : 'indarth-bg2 border indarth-border'}">${esc(priceLabel)}</span>
+              ${p.featured ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#D6B36A]/15 gold-text">Featured</span>' : ''}
+              ${p.sponsored ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-400">Sponsored</span>' : ''}
+              ${expDays !== null && expDays >= 0 && expDays <= 14 ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-red-500/15 text-red-400">Expires in ${expDays}d</span>` : ''}
+            </div>
+            <p class="text-xs indarth-muted line-clamp-2 leading-relaxed">${esc(p.shortDescription)}</p>
+            <div class="mt-3 flex items-center gap-2 pt-3 border-t indarth-border">
+              <button type="button" data-quickview="${esc(p.id)}" class="px-3 py-1.5 rounded-lg indarth-bg2 border indarth-border text-[11px] font-semibold hover:border-emerald-500">
+                Quick View
+              </button>
+              <a href="#/product/${encodeURIComponent(p.slug)}" class="flex-1 text-center px-3 py-1.5 rounded-lg bg-emerald-500 text-black text-[11px] font-bold hover:bg-emerald-400">
+                View Details
+              </a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function sectionHeader(title, subtitle, actionHref, actionLabel = 'View All') {
+      return `
+        <div class="flex items-end justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight">${esc(title)}</h2>
+            ${subtitle ? `<p class="text-xs indarth-muted mt-0.5">${esc(subtitle)}</p>` : ''}
+          </div>
+          ${actionHref ? `<a href="${actionHref}" class="text-xs font-semibold emerald-text hover:underline shrink-0">${esc(actionLabel)} <i class="fa-solid fa-arrow-right ml-1"></i></a>` : ''}
+        </div>`;
+    }
+
+    /* =====================================================================
+       VIEWS
+    ===================================================================== */
+    function renderHome() {
+      const featured = state.products.filter(p => p.featured).slice(0, 4);
+      const trending = state.products.filter(p => p.trending).slice(0, 4);
+      const freeTools = state.products.filter(p => p.pricing?.isFree).slice(0, 4);
+      const newArrivals = [...state.products].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 4);
+      const offers = state.products.filter(p => p.offer).slice(0, 4);
+      const recentProducts = state.recent.map(id => state.products.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+      const highComm = state.products.filter(p => p.commission && p.commission.label).slice(0, 4);
+
+      return `
+        <div class="space-y-10">
+          <!-- Hero -->
+          <section class="hero-gradient rounded-2xl p-6 sm:p-10">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold mb-4">
+                <i class="fa-solid fa-sparkles"></i> INDARTH Marketplace • Demonstration Dataset
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Discover More.<br><span class="emerald-text">Explore Better.</span> <span class="gold-text">Get More.</span>
+              </h1>
+              <p class="mt-3 text-sm sm:text-base indarth-muted max-w-2xl">
+                A Smarter Way to Discover Digital & Financial Opportunities — compare features, save offers, and explore trusted categories in one clean marketplace.
+              </p>
+              <form id="hero-search-form" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-xl">
+                <input id="hero-search-input" type="search" placeholder="Try: credit card, hosting, AI tool, SaaS..." class="flex-1 px-4 py-3 rounded-xl indarth-bg2 border indarth-border text-sm focus:border-emerald-500 focus:ring-0" />
+                <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm hover:bg-emerald-400">
+                  Discover Now
+                </button>
+              </form>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a href="#/explore" class="px-4 py-2 rounded-lg indarth-card text-xs font-semibold hover:border-emerald-500">Explore Marketplace</a>
+                <a href="#/offers" class="px-4 py-2 rounded-lg indarth-card text-xs font-semibold gold-text hover:border-[#D6B36A]">Latest Offers</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Smart Local Discovery Assistant -->
+          <section class="indarth-card p-5 border border-emerald-500/25">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles emerald-text"></i> Smart Discovery Assistant</h2>
+                <p class="text-xs indarth-muted mt-0.5">Local keyword & category matcher (runs 100% in your browser, not external AI).</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${['Credit Cards', 'Hosting', 'AI Tools', 'SaaS', 'Free Tools', 'Education'].map(tag => `
+                  <button type="button" data-assist="${esc(tag)}" class="px-3 py-1.5 rounded-lg indarth-bg2 border indarth-border text-xs font-medium hover:border-emerald-500">${esc(tag)}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="assistant-results" class="mt-4 hidden"></div>
+          </section>
+
+          <!-- Featured Categories -->
+          <section>
+            ${sectionHeader('Featured Categories', 'Browse digital & financial domains', '#/categories')}
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              ${state.categories.slice(0, 6).map(cat => {
+                const count = state.products.filter(p => p.category === cat.id).length;
+                return `
+                  <a href="#/category/${encodeURIComponent(cat.id)}" class="indarth-card p-4 text-center group">
+                    <div class="w-11 h-11 mx-auto rounded-xl bg-emerald-500/12 text-emerald-400 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+                      <i class="fa-solid ${esc(cat.icon)} text-lg"></i>
+                    </div>
+                    <div class="font-semibold text-xs">${esc(cat.name)}</div>
+                    <div class="text-[11px] indarth-muted mt-0.5">${count} listing${count === 1 ? '' : 's'}</div>
+                  </a>`;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Featured Products -->
+          <section>
+            ${sectionHeader('Featured Opportunities', 'Highlighted marketplace listings', '#/explore')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${featured.map(p => productCard(p)).join('')}
+            </div>
+          </section>
+
+          ${renderBannerAd('in_content')}
+
+          <!-- Trending & Free -->
+          <section>
+            ${sectionHeader('Trending Selections', 'Curated active picks', '#/explore')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${trending.map(p => productCard(p)).join('')}
+            </div>
+          </section>
+
+          <section>
+            ${sectionHeader('Free Tools & Products', 'No-cost plans and open resources', '#/explore?pricing=free')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${freeTools.map(p => productCard(p)).join('')}
+            </div>
+          </section>
+
+          <!-- Offers -->
+          ${offers.length ? `
+          <section>
+            ${sectionHeader('Latest Offers', 'Active promotional offers from supplied data', '#/offers')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${offers.map(p => productCard(p)).join('')}
+            </div>
+          </section>` : ''}
+
+          <!-- High Commission (Only explicitly supplied) -->
+          ${highComm.length ? `
+          <section>
+            ${sectionHeader('Partner Opportunities', 'Listings with explicitly supplied partner info', '#/explore')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${highComm.map(p => productCard(p)).join('')}
+            </div>
+          </section>` : ''}
+
+          <!-- New Arrivals -->
+          <section>
+            ${sectionHeader('New Arrivals', 'Recently added listings', '#/explore')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${newArrivals.map(p => productCard(p)).join('')}
+            </div>
+          </section>
+
+          <!-- Collections -->
+          <section>
+            ${sectionHeader('Curated Collections', 'Organized discovery bundles', '#/collections')}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${state.collections.map(col => `
+                <a href="#/collections" class="indarth-card p-5 block">
+                  <div class="text-[10px] font-bold uppercase tracking-wider gold-text">Collection</div>
+                  <h3 class="font-bold text-base mt-1">${esc(col.name)}</h3>
+                  <p class="text-xs indarth-muted mt-1">${esc(col.description)}</p>
+                  <div class="mt-3 text-xs font-semibold emerald-text">${(col.productIds || []).length} items →</div>
+                </a>`).join('')}
+            </div>
+          </section>
+
+          <!-- Recently Viewed -->
+          ${recentProducts.length ? `
+          <section>
+            ${sectionHeader('Recently Viewed', 'Your local browsing history', '#/activity')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${recentProducts.map(p => productCard(p)).join('')}
+            </div>
+          </section>` : ''}
+
+          <!-- FAQ -->
+          <section>
+            ${sectionHeader('Frequently Asked Questions', 'Transparency & platform guide')}
+            <div class="space-y-2">
+              ${APP_CONFIG.faqs.map((f, i) => `
+                <details class="indarth-card p-4 group" ${i === 0 ? 'open' : ''}>
+                  <summary class="font-semibold text-sm cursor-pointer flex items-center justify-between list-none">
+                    <span>${esc(f.q)}</span>
+                    <i class="fa-solid fa-chevron-down text-xs indarth-muted group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p class="mt-2.5 text-xs indarth-muted leading-relaxed">${esc(f.a)}</p>
+                </details>`).join('')}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function renderExplore(presetDomain = '') {
+      let items = [...state.products];
+      if (presetDomain === 'financial') items = items.filter(p => p.category === 'financial' || ['credit-cards', 'loans', 'banking', 'investing'].includes(p.category));
+      if (presetDomain === 'digital') items = items.filter(p => ['software', 'saas', 'ai-tools', 'hosting', 'business', 'education'].includes(p.category));
+      if (presetDomain === 'software') items = items.filter(p => ['software', 'saas', 'ai-tools'].includes(p.category));
+      if (presetDomain === 'business') items = items.filter(p => ['business', 'hosting'].includes(p.category));
+      if (presetDomain === 'education') items = items.filter(p => p.category === 'education');
+      if (presetDomain === 'offers') items = items.filter(p => Boolean(p.offer));
+
+      if (state.filters.category) items = items.filter(p => p.category === state.filters.category);
+      if (state.filters.provider) items = items.filter(p => p.providerId === state.filters.provider);
+      if (state.filters.pricingType === 'free') items = items.filter(p => p.pricing?.isFree);
+      if (state.filters.pricingType === 'paid') items = items.filter(p => !p.pricing?.isFree);
+      if (state.filters.featured) items = items.filter(p => p.featured);
+      if (state.filters.search) {
+        const q = state.filters.search.toLowerCase();
+        items = items.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.shortDescription.toLowerCase().includes(q) ||
+          p.tags.some(t => t.toLowerCase().includes(q)) ||
+          getCategoryName(p.category).toLowerCase().includes(q) ||
+          getProviderName(p.providerId).toLowerCase().includes(q)
+        );
+      }
+
+      if (state.sort === 'newest') items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      if (state.sort === 'oldest') items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      if (state.sort === 'az') items.sort((a, b) => a.name.localeCompare(b.name));
+      if (state.sort === 'price_asc') items.sort((a, b) => (a.pricing?.numeric ?? Infinity) - (b.pricing?.numeric ?? Infinity));
+
+      const titleMap = {
+        '': 'Explore Marketplace',
+        financial: 'Financial Opportunities',
+        digital: 'Digital Products & Services',
+        software: 'Software, SaaS & AI Tools',
+        business: 'Business & Hosting Solutions',
+        education: 'Education & Learning',
+        offers: 'Latest Offers & Promotions'
+      };
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold">${esc(titleMap[presetDomain] || 'Explore Marketplace')}</h1>
+              <p class="text-xs indarth-muted mt-1">${items.length} listing${items.length === 1 ? '' : 's'} found</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="sort-select" class="px-3 py-2 rounded-lg indarth-bg2 border indarth-border text-xs font-medium">
+                <option value="relevance" ${state.sort === 'relevance' ? 'selected' : ''}>Sort: Relevance</option>
+                <option value="newest" ${state.sort === 'newest' ? 'selected' : ''}>Newest First</option>
+                <option value="oldest" ${state.sort === 'oldest' ? 'selected' : ''}>Oldest First</option>
+                <option value="az" ${state.sort === 'az' ? 'selected' : ''}>Alphabetical (A-Z)</option>
+                <option value="price_asc" ${state.sort === 'price_asc' ? 'selected' : ''}>Price: Low to High</option>
+              </select>
+              <button type="button" id="toggle-view-grid" aria-label="Grid view" class="p-2 rounded-lg indarth-card ${state.viewMode === 'grid' ? 'border-emerald-500 emerald-text' : ''}"><i class="fa-solid fa-grid-2"></i><i class="fa-solid fa-border-all"></i></button>
+              <button type="button" id="toggle-view-list" aria-label="List view" class="p-2 rounded-lg indarth-card ${state.viewMode === 'list' ? 'border-emerald-500 emerald-text' : ''}"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="indarth-card p-3 flex flex-wrap items-center gap-2 text-xs">
+            <select id="filter-category" class="px-3 py-1.5 rounded-lg indarth-bg2 border indarth-border">
+              <option value="">All Categories</option>
+              ${state.categories.map(c => `<option value="${esc(c.id)}" ${state.filters.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+            </select>
+            <select id="filter-pricing" class="px-3 py-1.5 rounded-lg indarth-bg2 border indarth-border">
+              <option value="all" ${state.filters.pricingType === 'all' ? 'selected' : ''}>All Pricing</option>
+              <option value="free" ${state.filters.pricingType === 'free' ? 'selected' : ''}>Free Only</option>
+              <option value="paid" ${state.filters.pricingType === 'paid' ? 'selected' : ''}>Paid / Standard</option>
+            </select>
+            <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg indarth-bg2 border indarth-border cursor-pointer">
+              <input id="filter-featured" type="checkbox" ${state.filters.featured ? 'checked' : ''} class="rounded text-emerald-500 focus:ring-0" />
+              <span>Featured</span>
+            </label>
+            <button id="clear-filters-btn" type="button" class="ml-auto px-3 py-1.5 rounded-lg text-emerald-400 font-semibold hover:underline">Clear Filters</button>
+          </div>
+
+          ${items.length ? `
+            <div class="${state.viewMode === 'list' ? 'space-y-3' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'}">
+              ${items.map(p => productCard(p, state.viewMode === 'list')).join('')}
+            </div>
+          ` : `
+            <div class="indarth-card p-10 text-center">
+              <i class="fa-solid fa-magnifying-glass text-2xl indarth-muted mb-2"></i>
+              <h3 class="font-bold">No matching listings found</h3>
+              <p class="text-xs indarth-muted mt-1">Try adjusting your filters or search keywords.</p>
+            </div>
+          `}
+        </div>`;
+    }
+
+    function renderProductDetail(slug) {
+      const p = state.products.find(item => item.slug === slug || item.id === slug);
+      if (!p) return `<div class="indarth-card p-10 text-center"><h2 class="text-xl font-bold">Product Not Found</h2><a href="#/explore" class="inline-block mt-4 px-4 py-2 rounded-lg bg-emerald-500 text-black font-bold text-sm">Browse Marketplace</a></div>`;
+
+      // Record recent view
+      state.recent = [p.id, ...state.recent.filter(id => id !== p.id)].slice(0, 12);
+      storage.set('indarth_recent', state.recent);
+
+      const isSaved = state.wishlist.includes(p.id);
+      const related = state.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+      const watchPrice = state.priceWatches[p.id];
+
+      return `
+        <div class="space-y-6">
+          <div class="text-xs indarth-muted flex items-center gap-2">
+            <a href="#/" class="hover:text-emerald-400">Home</a> /
+            <a href="#/category/${encodeURIComponent(p.category)}" class="hover:text-emerald-400">${esc(getCategoryName(p.category))}</a> /
+            <span class="font-medium">${esc(p.name)}</span>
+          </div>
+
+          <div class="indarth-card p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+              <div class="flex items-start gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${esc(p.icon)} text-emerald-400 text-3xl"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase">${esc(getCategoryName(p.category))}</span>
+                    ${p.sponsored ? '<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10px] font-bold uppercase">Sponsored</span>' : ''}
+                    ${p.pricing?.isFree ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase">Free</span>' : ''}
+                  </div>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold">${esc(p.name)}</h1>
+                  <div class="text-xs indarth-muted mt-1">Provider: <span class="font-semibold">${esc(getProviderName(p.providerId))}</span> • Added ${formatDate(p.createdAt)}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" data-wishlist="${esc(p.id)}" class="px-4 py-2.5 rounded-xl indarth-bg2 border indarth-border text-xs font-semibold ${isSaved ? 'gold-text' : ''}">
+                  <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark mr-1"></i> ${isSaved ? 'Saved' : 'Save'}
+                </button>
+                <button type="button" data-share="${esc(p.slug)}" class="px-4 py-2.5 rounded-xl indarth-bg2 border indarth-border text-xs font-semibold">
+                  <i class="fa-solid fa-share-nodes mr-1"></i> Share
+                </button>
+                ${p.affiliateUrl || p.officialUrl ? `
+                  <a href="${safeUrl(p.affiliateUrl || p.officialUrl)}" target="_blank" rel="nofollow sponsored noopener" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400">
+                    ${esc(p.ctaText)} <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                  </a>` : ''}
+              </div>
+            </div>
+
+            <p class="mt-6 text-sm leading-relaxed indarth-muted">${esc(p.fullDescription)}</p>
+
+            ${p.offer ? `
+              <div class="mt-5 p-4 rounded-xl bg-[#D6B36A]/10 border border-[#D6B36A]/30">
+                <div class="text-[11px] font-bold uppercase gold-text">Active Offer</div>
+                <div class="font-semibold text-sm mt-1">${esc(p.offer.title)}</div>
+                <div class="text-xs indarth-muted mt-0.5">${esc(p.offer.description || '')} ${p.expiryDate ? `• Valid until ${formatDate(p.expiryDate)}` : ''}</div>
+              </div>` : ''}
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h2 class="font-bold text-sm mb-2">Key Features</h2>
+                <ul class="space-y-1.5 text-xs indarth-muted">
+                  ${p.features.map(f => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>${esc(f)}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <h2 class="font-bold text-sm mb-2">Details & Pricing</h2>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between py-1.5 border-b indarth-border"><span class="indarth-muted">Pricing</span><span class="font-semibold">${esc(p.pricing?.display || 'Check Provider')}</span></div>
+                  <div class="flex justify-between py-1.5 border-b indarth-border"><span class="indarth-muted">Availability</span><span class="font-semibold">${esc(p.availability)}</span></div>
+                  ${p.eligibility ? `<div class="flex justify-between py-1.5 border-b indarth-border"><span class="indarth-muted">Eligibility</span><span class="font-semibold text-right max-w-[60%]">${esc(p.eligibility)}</span></div>` : ''}
+                  ${p.commission?.label ? `<div class="flex justify-between py-1.5 border-b indarth-border"><span class="indarth-muted">Partner Info</span><span class="font-semibold gold-text">${esc(p.commission.label)}</span></div>` : ''}
+                </div>
+
+                <!-- Local Price Watch Reminder -->
+                <div class="mt-4 p-3 rounded-xl indarth-bg2 border indarth-border">
+                  <div class="text-[11px] font-semibold mb-1.5">Local Target Price Reminder <span class="indarth-muted font-normal">(Not live tracking)</span></div>
+                  <form id="price-watch-form" data-pid="${esc(p.id)}" class="flex gap-2">
+                    <input id="price-watch-input" type="number" min="0" step="any" value="${watchPrice ? esc(watchPrice) : ''}" placeholder="Target price" class="flex-1 px-3 py-1.5 rounded-lg indarth-card text-xs" />
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black text-xs font-bold">Save</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-3 rounded-xl indarth-bg2 border indarth-border text-[11px] indarth-muted leading-relaxed">
+              <strong>Disclosure:</strong> INDARTH is a discovery marketplace and does not issue financial products directly. External links may be affiliate links (<code>nofollow sponsored</code>). Verify current terms, pricing, and eligibility on the official provider website.
+            </div>
+          </div>
+
+          ${related.length ? `
+            <section>
+              ${sectionHeader('Related Opportunities')}
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${related.map(r => productCard(r)).join('')}
+              </div>
+            </section>` : ''}
+        </div>`;
+    }
+
+    function renderCategories() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold">All Categories</h1>
+            <p class="text-xs indarth-muted mt-1">Explore financial and digital discovery domains.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.categories.map(c => {
+              const count = state.products.filter(p => p.category === c.id).length;
+              return `
+                <a href="#/category/${encodeURIComponent(c.id)}" class="indarth-card p-5 flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-500/12 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid ${esc(c.icon)} text-xl"></i>
+                  </div>
+                  <div>
+                    <h2 class="font-bold text-sm">${esc(c.name)}</h2>
+                    <p class="text-xs indarth-muted mt-1">${esc(c.description)}</p>
+                    <div class="text-[11px] font-semibold emerald-text mt-2">${count} listing${count === 1 ? '' : 's'} →</div>
+                  </div>
+                </a>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderCollections() {
+      return `
+        <div class="space-y-8">
+          <section>
+            <h1 class="text-2xl font-extrabold">Curated Collections</h1>
+            <p class="text-xs indarth-muted mt-1">Organized discovery bundles from marketplace data.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+              ${state.collections.map(col => `
+                <div class="indarth-card p-5">
+                  <div class="text-[10px] font-bold uppercase gold-text">Curated</div>
+                  <h2 class="font-bold text-base mt-1">${esc(col.name)}</h2>
+                  <p class="text-xs indarth-muted mt-1">${esc(col.description)}</p>
+                  <div class="mt-3 space-y-1.5">
+                    ${(col.productIds || []).map(pid => {
+                      const pr = state.products.find(x => x.id === pid);
+                      return pr ? `<a href="#/product/${encodeURIComponent(pr.slug)}" class="block text-xs emerald-text hover:underline">• ${esc(pr.name)}</a>` : '';
+                    }).join('')}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <section class="indarth-card p-5">
+            <h2 class="font-bold text-base mb-3">My Local Collections</h2>
+            <form id="create-collection-form" class="flex gap-2 max-w-md mb-4">
+              <input id="new-collection-name" type="text" required placeholder="New collection name..." class="flex-1 px-3 py-2 rounded-lg indarth-bg2 border indarth-border text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 text-black text-xs font-bold">Create</button>
+            </form>
+            ${state.userCollections.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${state.userCollections.map(uc => `
+                  <div class="p-3 rounded-xl indarth-bg2 border indarth-border flex items-center justify-between">
+                    <div>
+                      <div class="font-semibold text-sm">${esc(uc.name)}</div>
+                      <div class="text-[11px] indarth-muted">${uc.items.length} saved items</div>
+                    </div>
+                    <button type="button" data-del-col="${esc(uc.id)}" class="text-xs text-red-400 hover:underline">Delete</button>
+                  </div>`).join('')}
+              </div>
+            ` : `<p class="text-xs indarth-muted">You haven't created any local collections yet.</p>`}
+          </section>
+        </div>`;
+    }
+
+    function renderProviders() {
+      return `
+        <div class="space-y-6">
+          <h1 class="text-2xl font-extrabold">Featured Providers</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.providers.map(pr => {
+              const count = state.products.filter(p => p.providerId === pr.id).length;
+              return `
+                <div class="indarth-card p-5">
+                  <div class="font-bold text-base">${esc(pr.name)}</div>
+                  <p class="text-xs indarth-muted mt-1">${esc(pr.description || '')}</p>
+                  <div class="mt-3 text-xs font-semibold emerald-text">${count} listing${count === 1 ? '' : 's'}</div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderSavedList(title, ids, emptyMsg) {
+      const items = ids.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      return `
+        <div class="space-y-5">
+          <h1 class="text-2xl font-extrabold">${esc(title)} (${items.length})</h1>
+          ${items.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${items.map(p => productCard(p)).join('')}</div>` : `<div class="indarth-card p-10 text-center text-xs indarth-muted">${esc(emptyMsg)}</div>`}
+        </div>`;
+    }
+
+    function renderActivity() {
+      return `
+        <div class="space-y-6">
+          <h1 class="text-2xl font-extrabold">My Activity</h1>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <a href="#/wishlist" class="indarth-card p-4"><div class="text-2xl font-extrabold gold-text">${state.wishlist.length}</div><div class="text-xs indarth-muted">Saved Wishlist</div></a>
+            <div class="indarth-card p-4"><div class="text-2xl font-extrabold emerald-text">${state.likes.length}</div><div class="text-xs indarth-muted">Liked Items</div></div>
+            <div class="indarth-card p-4"><div class="text-2xl font-extrabold">${state.recent.length}</div><div class="text-xs indarth-muted">Recently Viewed</div></div>
+            <div class="indarth-card p-4"><div class="text-2xl font-extrabold">${Object.keys(state.priceWatches).length}</div><div class="text-xs indarth-muted">Price Reminders</div></div>
+          </div>
+          ${renderSavedList('Recently Viewed', state.recent, 'No products viewed yet.')}
+        </div>`;
+    }
+
+    function renderNotifications() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-extrabold">Notifications</h1>
+            <button id="mark-all-read" type="button" class="px-3 py-1.5 rounded-lg indarth-card text-xs font-semibold hover:text-emerald-400">Mark all read</button>
+          </div>
+          <div class="space-y-2">
+            ${state.notifications.length ? state.notifications.map(n => `
+              <div class="indarth-card p-4 flex items-start justify-between gap-3 ${n.read ? 'opacity-70' : 'border-emerald-500/40'}">
+                <div>
+                  <div class="font-semibold text-sm">${esc(n.title)}</div>
+                  <div class="text-xs indarth-muted mt-0.5">${esc(n.message)}</div>
+                  <div class="text-[10px] indarth-muted mt-1">${formatDate(n.date)}</div>
+                </div>
+                ${!n.read ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5"></span>' : ''}
+              </div>`).join('') : '<div class="indarth-card p-8 text-center text-xs indarth-muted">No notifications.</div>'}
+          </div>
+        </div>`;
+    }
+
+    function renderStaticPage(title, body) {
+      return `
+        <article class="indarth-card p-6 sm:p-8 max-w-4xl mx-auto space-y-4">
+          <h1 class="text-2xl font-extrabold">${esc(title)}</h1>
+          <div class="text-sm indarth-muted leading-relaxed space-y-3">${body}</div>
+        </article>`;
+    }
+
+    /* =====================================================================
+       ROUTER
+    ===================================================================== */
+    function navigate(hash) {
+      window.location.hash = hash.startsWith('#') ? hash : '#' + hash;
+    }
+
+    function renderRoute() {
+      const rawHash = (window.location.hash || '#/').slice(1);
+      const [path, qs] = rawHash.split('?');
+      const params = new URLSearchParams(qs || '');
+      state.route = path || '/';
+
+      if (params.get('pricing')) state.filters.pricingType = params.get('pricing');
+      if (params.get('q')) state.filters.search = params.get('q');
+
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.dataError) {
+        root.innerHTML = `<div class="indarth-card p-8 text-center"><h2 class="text-xl font-bold text-red-400">Data Loading Notice</h2><p class="text-xs indarth-muted mt-2">${esc(state.dataError)}. Ensure you are serving this app over HTTP/HTTPS (not file://) with assets/data/products.json available.</p></div>`;
+        return;
+      }
+
+      if (state.route === '/') root.innerHTML = renderHome();
+      else if (state.route === '/explore') root.innerHTML = renderExplore('');
+      else if (state.route === '/digital') root.innerHTML = renderExplore('digital');
+      else if (state.route === '/financial') root.innerHTML = renderExplore('financial');
+      else if (state.route === '/software') root.innerHTML = renderExplore('software');
+      else if (state.route === '/business') root.innerHTML = renderExplore('business');
+      else if (state.route === '/education') root.innerHTML = renderExplore('education');
+      else if (state.route === '/offers') root.innerHTML = renderExplore('offers');
+      else if (state.route === '/categories') root.innerHTML = renderCategories();
+      else if (state.route.startsWith('/category/')) {
+        state.filters.category = decodeURIComponent(state.route.replace('/category/', ''));
+        root.innerHTML = renderExplore('');
+      }
+      else if (state.route.startsWith('/product/')) root.innerHTML = renderProductDetail(decodeURIComponent(state.route.replace('/product/', '')));
+      else if (state.route === '/collections') root.innerHTML = renderCollections();
+      else if (state.route === '/providers') root.innerHTML = renderProviders();
+      else if (state.route === '/wishlist') root.innerHTML = renderSavedList('Saved Wishlist', state.wishlist, 'Your wishlist is empty. Tap the bookmark icon on any product to save it.');
+      else if (state.route === '/activity') root.innerHTML = renderActivity();
+      else if (state.route === '/notifications') root.innerHTML = renderNotifications();
+      else if (state.route === '/about') root.innerHTML = renderStaticPage('About INDARTH', '<p>INDARTH is a modern digital and financial discovery marketplace designed to help users explore software, SaaS, business tools, hosting, educational resources, and financial opportunities in a clean single-file architecture.</p>');
+      else if (state.route === '/privacy') root.innerHTML = renderStaticPage('Privacy Policy', '<p>INDARTH does not require account registration or collect personal credentials. Preferences, Wishlist items, Likes, and local Collections are stored exclusively in your browser LocalStorage.</p>');
+      else if (state.route === '/terms') root.innerHTML = renderStaticPage('Terms & Conditions', '<p>Information provided on INDARTH is for discovery purposes only. Product availability, pricing, and eligibility are determined solely by third-party providers and may change without notice.</p>');
+      else if (state.route === '/affiliate-disclosure') root.innerHTML = renderStaticPage('Affiliate Disclosure', '<p>Some outbound links on INDARTH may be affiliate links marked with <code>rel="nofollow sponsored noopener"</code>. Commissions do not affect your price or imply endorsement.</p>');
+      else if (state.route === '/advertising-disclosure') root.innerHTML = renderStaticPage('Advertising Disclosure', '<p>Sponsored placements, banners, and popup offers are clearly labeled as Sponsored or Advertisement and managed via <code>assets/data/ads.json</code>.</p>');
+      else root.innerHTML = renderStaticPage('404 — Page Not Found', '<p>The requested view does not exist. <a href="#/" class="emerald-text underline">Return to Home</a>.</p>');
+
+      updateBadges();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      bindViewEvents();
+    }
+
+    /* =====================================================================
+       EVENT BINDING & DELEGATION
+    ===================================================================== */
+    function bindViewEvents() {
+      // Hero search
+      document.getElementById('hero-search-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('hero-search-input')?.value.trim() || '';
+        state.filters.search = q;
+        navigate('#/explore' + (q ? `?q=${encodeURIComponent(q)}` : ''));
+      });
+
+      // Explore filters
+      document.getElementById('filter-category')?.addEventListener('change', (e) => { state.filters.category = e.target.value; renderRoute(); });
+      document.getElementById('filter-pricing')?.addEventListener('change', (e) => { state.filters.pricingType = e.target.value; renderRoute(); });
+      document.getElementById('filter-featured')?.addEventListener('change', (e) => { state.filters.featured = e.target.checked; renderRoute(); });
+      document.getElementById('sort-select')?.addEventListener('change', (e) => { state.sort = e.target.value; renderRoute(); });
+      document.getElementById('clear-filters-btn')?.addEventListener('click', () => {
+        state.filters = { category: '', subcategory: '', provider: '', pricingType: 'all', featured: false, search: '' };
+        navigate('#/explore');
+      });
+      document.getElementById('toggle-view-grid')?.addEventListener('click', () => { state.viewMode = 'grid'; storage.set('indarth_view', 'grid'); renderRoute(); });
+      document.getElementById('toggle-view-list')?.addEventListener('click', () => { state.viewMode = 'list'; storage.set('indarth_view', 'list'); renderRoute(); });
+
+      // Local price watch
+      document.getElementById('price-watch-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pid = e.currentTarget.dataset.pid;
+        const val = document.getElementById('price-watch-input')?.value;
+        if (val) {
+          state.priceWatches[pid] = val;
+          storage.set('indarth_price_watches', state.priceWatches);
+          showToast('Local target price reminder saved', 'success');
         }
       });
 
-    loadCategories()
-      .then((categories) => {
-        renderCategoryCards(categoriesGrid, categories.slice(0, 6));
-      })
-      .catch(() => {
-        if (categoriesGrid) {
-          categoriesGrid.replaceChildren();
-          const box = document.createElement("div");
-          box.className = "state-box state-box--error";
-          box.setAttribute("role", "alert");
-          const h = document.createElement("h3");
-          h.className = "state-title";
-          h.textContent = "Categories unavailable";
-          const p = document.createElement("p");
-          p.textContent = "Run over an HTTP server so data/categories.json can load.";
-          box.append(h, p);
-          categoriesGrid.appendChild(box);
+      // Create collection
+      document.getElementById('create-collection-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-collection-name')?.value.trim();
+        if (!name) return;
+        state.userCollections.push({ id: 'uc_' + Date.now(), name, items: [] });
+        storage.set('indarth_user_collections', state.userCollections);
+        showToast('Collection created', 'success');
+        renderRoute();
+      });
+
+      // Mark notifications read
+      document.getElementById('mark-all-read')?.addEventListener('click', () => {
+        state.notifications.forEach(n => n.read = true);
+        storage.set('indarth_notifications', state.notifications);
+        renderRoute();
+      });
+    }
+
+    function openQuickView(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const modal = document.getElementById('modal-root');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <button id="close-modal-btn" type="button" aria-label="Close" class="absolute top-3 right-3 p-2 rounded-lg indarth-bg2 border indarth-border"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid ${esc(p.icon)} text-xl"></i></div>
+          <div>
+            <h3 class="text-lg font-bold">${esc(p.name)}</h3>
+            <div class="text-xs indarth-muted">${esc(getProviderName(p.providerId))} • ${esc(getCategoryName(p.category))}</div>
+          </div>
+        </div>
+        <p class="mt-4 text-xs indarth-muted leading-relaxed">${esc(p.fullDescription)}</p>
+        <ul class="mt-4 space-y-1 text-xs indarth-muted">
+          ${p.features.slice(0, 4).map(f => `<li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>${esc(f)}</li>`).join('')}
+        </ul>
+        <div class="mt-5 flex gap-2">
+          <a href="#/product/${encodeURIComponent(p.slug)}" id="qv-details-link" class="flex-1 text-center py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold">Full Details</a>
+          ${p.affiliateUrl || p.officialUrl ? `<a href="${safeUrl(p.affiliateUrl || p.officialUrl)}" target="_blank" rel="nofollow sponsored noopener" class="px-4 py-2.5 rounded-xl indarth-bg2 border indarth-border text-xs font-semibold">Official Site</a>` : ''}
+        </div>`;
+      modal.classList.remove('hidden');
+      document.getElementById('close-modal-btn')?.addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('qv-details-link')?.addEventListener('click', () => modal.classList.add('hidden'));
+    }
+
+    function initGlobalListeners() {
+      // Delegated clicks
+      document.body.addEventListener('click', (e) => {
+        const wishBtn = e.target.closest('[data-wishlist]');
+        if (wishBtn) {
+          const id = wishBtn.dataset.wishlist;
+          if (state.wishlist.includes(id)) {
+            state.wishlist = state.wishlist.filter(x => x !== id);
+            showToast('Removed from Wishlist');
+          } else {
+            state.wishlist.push(id);
+            showToast('Saved to Wishlist', 'success');
+          }
+          storage.set('indarth_wishlist', state.wishlist);
+          updateBadges();
+          renderRoute();
+          return;
+        }
+
+        const likeBtn = e.target.closest('[data-like]');
+        if (likeBtn) {
+          const id = likeBtn.dataset.like;
+          state.likes = state.likes.includes(id) ? state.likes.filter(x => x !== id) : [...state.likes, id];
+          storage.set('indarth_likes', state.likes);
+          renderRoute();
+          return;
+        }
+
+        const qvBtn = e.target.closest('[data-quickview]');
+        if (qvBtn) { openQuickView(qvBtn.dataset.quickview); return; }
+
+        const assistBtn = e.target.closest('[data-assist]');
+        if (assistBtn) {
+          const kw = assistBtn.dataset.assist.toLowerCase();
+          const matches = state.products.filter(p =>
+            p.name.toLowerCase().includes(kw) ||
+            p.tags.some(t => t.toLowerCase().includes(kw)) ||
+            getCategoryName(p.category).toLowerCase().includes(kw) ||
+            (kw === 'free tools' && p.pricing?.isFree)
+          ).slice(0, 4);
+          const box = document.getElementById('assistant-results');
+          if (box) {
+            box.classList.remove('hidden');
+            box.innerHTML = matches.length
+              ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">${matches.map(m => productCard(m)).join('')}</div>`
+              : `<p class="text-xs indarth-muted">No exact matches for "${esc(assistBtn.dataset.assist)}". Try Explore All.</p>`;
+          }
+          return;
+        }
+
+        const shareBtn = e.target.closest('[data-share]');
+        if (shareBtn) {
+          const url = window.location.href;
+          if (navigator.share) navigator.share({ title: 'INDARTH', url }).catch(() => {});
+          else navigator.clipboard?.writeText(url).then(() => showToast('Link copied to clipboard', 'success'));
+          return;
+        }
+
+        const adLink = e.target.closest('[data-ad-click]');
+        if (adLink) trackAd('clicks', adLink.dataset.adClick);
+
+        const delCol = e.target.closest('[data-del-col]');
+        if (delCol) {
+          state.userCollections = state.userCollections.filter(c => c.id !== delCol.dataset.delCol);
+          storage.set('indarth_user_collections', state.userCollections);
+          renderRoute();
+          return;
+        }
+
+        const setThemeBtn = e.target.closest('[data-set-theme]');
+        if (setThemeBtn) applyTheme(setThemeBtn.dataset.setTheme);
+      });
+
+      // Global search suggestions
+      const gInput = document.getElementById('global-search-input');
+      const gClear = document.getElementById('global-search-clear');
+      const sugBox = document.getElementById('search-suggestions');
+      gInput?.addEventListener('input', () => {
+        const q = gInput.value.trim().toLowerCase();
+        gClear?.classList.toggle('hidden', !q);
+        if (!q) { sugBox?.classList.add('hidden'); return; }
+        const matches = state.products.filter(p => p.name.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q))).slice(0, 6);
+        sugBox.classList.remove('hidden');
+        sugBox.innerHTML = matches.length
+          ? matches.map(m => `<a href="#/product/${encodeURIComponent(m.slug)}" class="block px-3 py-2 rounded-lg hover:bg-emerald-500/10 text-xs"><div class="font-semibold">${esc(m.name)}</div><div class="indarth-muted text-[10px]">${esc(getCategoryName(m.category))}</div></a>`).join('')
+          : `<div class="p-3 text-xs indarth-muted">No quick matches for "${esc(q)}"</div>`;
+      });
+      gClear?.addEventListener('click', () => { gInput.value = ''; gClear.classList.add('hidden'); sugBox.classList.add('hidden'); });
+      gInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const q = gInput.value.trim();
+          sugBox.classList.add('hidden');
+          state.filters.search = q;
+          navigate('#/explore' + (q ? `?q=${encodeURIComponent(q)}` : ''));
         }
       });
+
+      // Mobile search & drawer
+      document.getElementById('mobile-search-toggle')?.addEventListener('click', () => document.getElementById('mobile-search-panel')?.classList.toggle('hidden'));
+      document.getElementById('mobile-search-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          state.filters.search = e.target.value.trim();
+          document.getElementById('mobile-search-panel')?.classList.add('hidden');
+          navigate('#/explore');
+        }
+      });
+
+      const drawerOverlay = document.getElementById('mobile-drawer-overlay');
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => drawerOverlay?.classList.remove('hidden'));
+      document.getElementById('close-drawer-btn')?.addEventListener('click', () => drawerOverlay?.classList.add('hidden'));
+      drawerOverlay?.addEventListener('click', (e) => { if (e.target === drawerOverlay || e.target.closest('.drawer-link')) drawerOverlay.classList.add('hidden'); });
+
+      // Theme & Escape
+      document.getElementById('theme-toggle-btn')?.addEventListener('click', cycleTheme);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('modal-root')?.classList.add('hidden');
+          drawerOverlay?.classList.add('hidden');
+          sugBox?.classList.add('hidden');
+        }
+      });
+
+      // Back to top
+      const btt = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        if (!btt) return;
+        const show = window.scrollY > 400;
+        btt.classList.toggle('hidden', !show);
+        btt.classList.toggle('flex', show);
+      });
+      btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      window.addEventListener('hashchange', renderRoute);
+    }
+
+    function initAnnouncements() {
+      const bar = document.getElementById('announcement-bar');
+      const track = document.getElementById('marquee-track');
+      if (!bar || !track || sessionStorage.getItem('indarth_ann_dismissed') === '1') return;
+      const items = [...APP_CONFIG.announcements, ...APP_CONFIG.announcements];
+      track.innerHTML = items.map(a => `<a href="${a.link}" class="hover:text-emerald-400 indarth-muted">${esc(a.text)}</a>`).join('');
+      bar.classList.remove('hidden');
+      document.getElementById('dismiss-announcement')?.addEventListener('click', () => {
+        bar.classList.add('hidden');
+        sessionStorage.setItem('indarth_ann_dismissed', '1');
+      });
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+    ===================================================================== */
+    async function init() {
+      initAnnouncements();
+      initGlobalListeners();
+      await loadMarketplaceData();
+      const topSlot = document.getElementById('top-ad-slot');
+      if (topSlot) topSlot.innerHTML = renderBannerAd('top_banner');
+      renderRoute();
+      renderStickyAd();
+      initPopupAdEngine();
+    }
+
+    init();
   </script>
 </body>
 </html>
